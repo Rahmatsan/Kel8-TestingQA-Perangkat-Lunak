@@ -9,6 +9,17 @@ Repository ini menyimpan perencanaan dan dokumentasi pengujian aplikasi web **GP
 **Objek:** https://gudangpembangunan.up.railway.app/dashboard  
 **Batas E2E:** mulai pada Login Page, selesai pada Logout / End Session.
 
+## Progres challenge konsultasi dosen (5 Desember 2026)
+
+Empat fokus tambahan yang diminta: **Black Box, Dokumentasi, Timeline, White Box**. Dokumen desain sudah disiapkan; **belum ada klaim eksekusi pengujian internal**.
+
+| Challenge | Dokumen progres baru | Status |
+|---|---|---|
+| Black Box | [Matriks 12 skenario fokus login/role/logout](Black-box%20Testing/README.md) | Design ready, NOT RUN |
+| Dokumentasi | [Matriks ketertelusuran empat challenge](Dokumentasi%20QA/README.md) | Kerangka dan tautan tersedia |
+| Timeline | [Timeline usulan 5–19 Desember 2026](Timeline/README.md) | Usulan, menunggu validasi tanggal/PIC |
+| White Box | [Contoh CFG dan basis path hipotetis](White-box%20Testing/01_Contoh_CFG_dan_Basis_Path.md) | Ilustrasi metode, bukan source GPX |
+
 ## Status pengerjaan
 
 | Bagian | Status |

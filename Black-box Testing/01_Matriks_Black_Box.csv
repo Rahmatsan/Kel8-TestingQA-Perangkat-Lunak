@@ -1,0 +1,13 @@
+ID,Referensi E2E,Teknik,Partisi / kondisi,Prasyarat,Langkah,Expected Result (perlu validasi),Actual Result,Status,Tanggal Uji,Tester,Environment,Evidence / Bug ID
+BB-GPX-001,GPX-E2E-001,EP,Sesi tidak aktif,Browser baru tanpa sesi,Buka /dashboard,Halaman terlindungi tidak menampilkan data dan meminta autentikasi,,NOT RUN,,,,
+BB-GPX-002,GPX-E2E-002,EP,Kredensial sah,Akun uji berizin tersedia,Masukkan kredensial akun uji lalu Login,Masuk ke halaman yang diizinkan role,,NOT RUN,,,,
+BB-GPX-003,GPX-E2E-003,EP,Kredensial salah,Akun uji disetujui,Masukkan password salah satu kali,Login ditolak tanpa membuka data internal,,NOT RUN,,,,
+BB-GPX-004,GPX-E2E-004,EP,Kedua field kosong,Halaman Login terbuka,Klik Login tanpa memasukkan data,Input kosong ditolak dan sesi tidak terbentuk,,NOT RUN,,,,
+BB-GPX-005,GPX-E2E-004,EP,Username kosong,Halaman Login terbuka,Isi password dummy saja lalu klik Login,Input tidak lengkap ditolak,,NOT RUN,,,,
+BB-GPX-006,GPX-E2E-004,EP,Password kosong,Halaman Login terbuka,Isi username dummy saja lalu klik Login,Input tidak lengkap ditolak,,NOT RUN,,,,
+BB-GPX-007,GPX-E2E-006,Decision Table,Role diizinkan,Akun uji role A mendapat akses target,Login lalu buka satu menu yang disetujui,Halaman menampilkan fitur sesuai izin role,,NOT RUN,,,,
+BB-GPX-008,GPX-E2E-006,Decision Table,Role tidak diizinkan,Akun uji terbatas tersedia,Coba navigasi ke URL menu di luar izin,Data di luar izin tidak dapat diakses,,NOT RUN,,,,
+BB-GPX-009,GPX-E2E-101,State Transition,Logout saat sesi aktif,Sesi login aktif,Logout melalui UI,Sesi diakhiri dan halaman login atau halaman publik tampil,,NOT RUN,,,,
+BB-GPX-010,GPX-E2E-103,State Transition,Akses setelah logout,BB-GPX-009 selesai,Buka /dashboard sesudah logout,Halaman terlindungi tidak dapat ditampilkan tanpa autentikasi ulang,,NOT RUN,,,,
+BB-GPX-011,GPX-E2E-102,State Transition,Back button setelah logout,BB-GPX-009 selesai,Teruskan navigasi Back pada browser,Data terlindungi tidak dapat digunakan ulang tanpa sesi valid,,NOT RUN,,,,
+BB-GPX-012,GPX-E2E-105,State Transition,Login ulang setelah logout,BB-GPX-009 selesai,Login kembali dengan akun uji sah,Sesi baru dapat terbentuk sesuai role,,NOT RUN,,,,
