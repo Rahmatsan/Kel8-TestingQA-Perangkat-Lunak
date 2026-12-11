@@ -1,0 +1,18 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {validateOvertimeRequest,addOvertime,approveOvertime,overtimeSummary} from "../lib/lab/overtime-approval.ts";
+const row={id:"SIM-OT-1",employee:"SIM-001",requested:2,verified:2,status:"PENDING",date:"2026-12-12"};
+test("OT-01: pengajuan valid",()=>assert.deepEqual(validateOvertimeRequest(row),[]));
+test("OT-02: kode tanpa SIM ditolak",()=>assert.ok(validateOvertimeRequest({...row,employee:"123"}).length));
+test("OT-03: requested nol ditolak",()=>assert.ok(validateOvertimeRequest({...row,requested:0}).length));
+test("OT-04: verified negatif ditolak",()=>assert.ok(validateOvertimeRequest({...row,verified:-1}).length));
+test("OT-05: status awal wajib PENDING",()=>assert.ok(validateOvertimeRequest({...row,status:"APPROVED"}).length));
+test("OT-06: simpan sukses",()=>assert.deepEqual(addOvertime([],row),[row]));
+test("OT-07: id duplikat ditolak",()=>assert.throws(()=>addOvertime([row],row)));
+test("OT-08: peserta dan tanggal sama aktif ditolak",()=>assert.throws(()=>addOvertime([row],{...row,id:"SIM-OT-2"})));
+test("OT-09: approved dengan finger cukup",()=>assert.equal(approveOvertime([row],row.id,"APPROVED")[0].status,"APPROVED"));
+test("OT-10: verified kurang tidak bisa auto approve",()=>assert.throws(()=>approveOvertime([{...row,verified:1}],row.id,"APPROVED")));
+test("OT-11: finger null tidak bisa approve",()=>assert.throws(()=>approveOvertime([{...row,verified:null}],row.id,"APPROVED")));
+test("OT-12: reject tetap boleh saat finger kurang",()=>assert.equal(approveOvertime([{...row,verified:null}],row.id,"REJECTED")[0].status,"REJECTED"));
+test("OT-13: keputusan ganda ditolak",()=>assert.throws(()=>approveOvertime([{...row,status:"APPROVED"}],row.id,"REJECTED")));
+test("OT-14: ringkasan status",()=>assert.deepEqual(overtimeSummary([row,{...row,id:"2",status:"APPROVED"}]),{total:2,pending:1,approved:1,rejected:0}));
