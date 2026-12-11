@@ -1,6 +1,6 @@
 # Pelaksanaan QA GPX | Kelompok 8
 
-**Diperbarui:** 12 Desember 2026. **Objek:** GPX, https://gudangpembangunan.up.railway.app/login. **Batas uji:** Login → modul yang berizin → Logout.
+**Objek:** GPX, https://gudangpembangunan.up.railway.app/login. **Batas uji:** Login → modul yang berizin → Logout.
 
 Dokumen ini adalah **panduan pelaksanaan**, bukan hasil eksekusi. Test case induk tetap [105 E2E](../Hasil-Dokumentasi%20testing/lampiran/03_Test_Cases.csv) dan [12 fokus Black Box](../Black-box%20Testing/01_Matriks_Black_Box.csv). Semua skenario pada kedua matriks berstatus `NOT RUN` ketika paket ini disusun. Bukti screenshot halaman Login publik bukan bukti login berhasil.
 
