@@ -1,8 +1,11 @@
-// SKELETON / DEMO, bukan kode halaman produksi GPX.
-// Hanya nama rute; tidak ada database, API internal, atau data pribadi.
-export default function EmptyPage() {
-  return <main>
-    <h1>Support / Asset (Demo)</h1>
-    <p>Struktur halaman contoh untuk White-Box Testing. Tidak terhubung ke data produksi.</p>
-  </main>;
+"use client";
+import {useMemo,useState} from "react";
+import {findReturnableAsset} from "../../../lib/inventory-asset-return";
+type Asset={sku_code:string;asset_code:string|null;serial_number:string|null;on_hand:boolean};
+const INITIAL:Asset[]=[{sku_code:"SIM-LAPTOP",asset_code:"SIM-AS-001",serial_number:"SER-001",on_hand:false},{sku_code:"SIM-MOUSE",asset_code:"SIM-AS-002",serial_number:"SER-002",on_hand:false},{sku_code:"SIM-LAPTOP",asset_code:"SIM-AS-003",serial_number:"SER-003",on_hand:true}];
+export default function AssetDemo(){
+ const [rows,setRows]=useState<Asset[]>(INITIAL),[sku,setSku]=useState("SIM-LAPTOP"),[code,setCode]=useState("SIM-AS-001"),[serial,setSerial]=useState("");
+ const target=useMemo(()=>findReturnableAsset(rows,sku,code,serial),[rows,sku,code,serial]);
+ function markReturn(){if(!target)return;setRows(rows.map(r=>r===target?{...r,on_hand:true}:r));}
+ return <main className="lab"><div className="top"><p>SUPPORT / ASSET • WHITE-BOX LAB</p><h1>Simulasi Pengembalian Aset</h1><small>Fungsi pencarian dari source terpilih; semua kode dan serial contoh.</small></div><section className="panel"><div className="filters"><label>Kategori SKU<select value={sku} onChange={e=>setSku(e.target.value)}><option>SIM-LAPTOP</option><option>SIM-MOUSE</option></select></label><label>Kode aset<input value={code} onChange={e=>setCode(e.target.value)}/></label><label>Serial (opsional)<input value={serial} onChange={e=>setSerial(e.target.value)}/></label></div><p className="result">{target?"Cocok: "+target.asset_code:"Tidak ditemukan aset yang sedang dipinjam."}</p><button onClick={markReturn} disabled={!target}>Tandai Dikembalikan (Dummy)</button></section><section className="panel"><h2>Inventaris Simulasi</h2><div className="table-scroll"><table><thead><tr><th>SKU</th><th>Kode</th><th>Serial</th><th>Status</th></tr></thead><tbody>{rows.map((r,i)=><tr key={i}><td>{r.sku_code}</td><td>{r.asset_code}</td><td>{r.serial_number}</td><td>{r.on_hand?"Tersedia":"Dipinjam"}</td></tr>)}</tbody></table></div><p className="hint">Basis path penting: identitas kosong, SKU tidak cocok, kode/serial tidak cocok, aset sudah ada di tempat, dan aset dipinjam yang cocok.</p></section></main>;
 }
