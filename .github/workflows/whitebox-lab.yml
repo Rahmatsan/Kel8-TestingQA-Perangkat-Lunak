@@ -29,6 +29,8 @@ jobs:
         run: npm install --no-audit --no-fund
       - name: Run dummy unit tests
         run: npm test
+      - name: Run dummy unit tests with coverage details
+        run: npm run test:coverage
       - name: Typecheck sample project
         run: npm run typecheck
       - name: Build local-only Next.js sample

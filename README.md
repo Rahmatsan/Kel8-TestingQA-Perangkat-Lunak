@@ -49,6 +49,14 @@ Paket [GPX Source Aman](White-box%20Testing/GPX_Source_Aman/README.md) sekarang 
 
 **Batas:** Hasil unit test di lab tidak menggantikan pengujian E2E GPX produksi. Status Black Box dan E2E dalam matriks tetap bergantung pada hasil dan evidence aktual.
 
+## White-Box Lab: pembaruan hasil pengembangan 12 Desember 2026
+
+Paket [GPX White-Box Lab](White-box%20Testing/GPX_Source_Aman/README.md) kini mencakup menu dummy interaktif untuk Training, Attendance, Consumables, Overtime, Inventory, Cycle Count, Support/Inspection, Kandidat, Cuti, Security Control, Ticket, serta Output/Dispatch. Tersedia **200 test case otomatis dalam source**, termasuk pengujian batas dan regresi. Angka tersebut merupakan jumlah tes **yang ditulis**, bukan persentase coverage atau klaim semua tes lulus.
+
+Untuk reproduksi: [format evidence](White-box%20Testing/GPX_Source_Aman/docs/BUKTI_DAN_REPRODUKSI.md) • [matriks fungsi dan test ID](White-box%20Testing/GPX_Source_Aman/docs/MATRIKS_WHITE_BOX_KODE_DAN_TEST.md) • [GitHub Actions](https://github.com/Rahmatsan/Kel8-TestingQA-Perangkat-Lunak/actions).
+
+**Batas penggunaan:** Enam fungsi terpilih adalah cuplikan source asli yang diaudit secara terbatas; modul UI/API lain merupakan **simulasi**, bukan salinan backend GPX produksi. Jangan unggah data/kredensial perusahaan dan jangan menyatakan hasil unit test dummy sebagai hasil E2E GPX produksi.
+
 ## Dokumentasi visual: halaman Login publik
 
 ![Tampilan Login GPX desktop](Hasil-Dokumentasi%20testing/screenshots/GPX-LOGIN-public-desktop.png)
