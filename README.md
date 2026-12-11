@@ -34,6 +34,15 @@ Empat fokus tambahan yang diminta: **Black Box, Dokumentasi, Timeline, White Box
 
 Terdapat **105 test case kandidat**. Jumlah tersebut bukan persyaratan minimum dari dosen, dan beberapa modul/aturan perlu divalidasi lebih dahulu setelah login.
 
+
+## Paket eksekusi QA: pembaruan 12 Desember 2026
+
+- [Panduan eksekusi dan pengumpulan evidence](QA%20Execution/README.md): urutan pengujian 12 kasus Black Box, kriteria PASS/FAIL/BLOCKED, dan batas keamanan.
+- [Log eksekusi 12 kasus](QA%20Execution/01_Log_Eksekusi_Black_Box.csv): lembar kerja yang masih `NOT RUN`; isi hanya setelah uji nyata.
+- [Audit dokumen & tindak lanjut](QA%20Execution/02_Audit_Dokumen_dan_Tindak_Lanjut.md): pengecekan konsistensi README, CSV, dua laporan Word terbaru, dan evidence.
+
+**Sumber status saat ini:** CSV [105 kandidat E2E](Hasil-Dokumentasi%20testing/lampiran/03_Test_Cases.csv) dan [12 kasus Black Box](Black-box%20Testing/01_Matriks_Black_Box.csv) masih `NOT RUN`. Dua laporan Word bertanggal 12 Desember telah ada di folder Black-box Testing, tetapi belum direkonsiliasi isinya dengan hasil CSV; jangan menyatakan tes lulus hanya berdasarkan nama file.
+
 ## Dokumentasi visual: halaman Login publik
 
 ![Tampilan Login GPX desktop](Hasil-Dokumentasi%20testing/screenshots/GPX-LOGIN-public-desktop.png)

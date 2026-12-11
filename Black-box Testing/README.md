@@ -21,3 +21,7 @@ Rincian kasus ada di [Matriks Black Box](01_Matriks_Black_Box.csv), yang melengk
 
 ## Kriteria laporan untuk dosen
 Metode → partisi/kondisi → ID kasus → langkah → expected vs actual → status → evidence → tindak lanjut. Data sensitif tidak diunggah ke repo publik.
+
+## Pelaksanaan dan pencatatan (12 Desember 2026)
+
+Gunakan [panduan eksekusi QA](../QA%20Execution/README.md) serta [log 12 kasus](../QA%20Execution/01_Log_Eksekusi_Black_Box.csv) ketika menjalankan test. Status dan hasil aktual final harus disinkronkan ke file [01_Matriks_Black_Box.csv](01_Matriks_Black_Box.csv). Laporan Word terbaru jangan dipakai untuk mengubah PASS/FAIL tanpa verifikasi evidence.

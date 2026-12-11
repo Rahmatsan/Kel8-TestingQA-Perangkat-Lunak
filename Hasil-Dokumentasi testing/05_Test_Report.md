@@ -32,3 +32,13 @@ Dokumentasi perencanaan tersedia dan dapat dipakai sebagai instrumen pengujian. 
 
 ## Format pembaruan final
 Tambahkan tabel per role, browser/OS, tanggal eksekusi, persentase PASS dari kasus yang dijalankan, defect per severity, risiko tersisa, keputusan rekomendasi, dan lampiran evidence.
+## Rekonsiliasi progres per 12 Desember 2026
+
+Angka rekap di atas adalah **status yang tercatat dalam CSV induk** pada saat audit, bukan pernyataan bahwa anggota kelompok tidak pernah menguji GPX di luar repository. Matriks 12 kasus Black Box juga masih `NOT RUN`. Dua dokumen tambahan berikut sudah ada di repository:
+
+- [Laporan_Hasil_Pengujian_GPX_12-12-2026.docx](../Black-box%20Testing/Laporan_Hasil_Pengujian_GPX_12-12-2026.docx)
+- [Laporan_GPX_Hasil_Uji_V2_V3_12-12-2026.docx](../Black-box%20Testing/Laporan_GPX_Hasil_Uji_V2_V3_12-12-2026.docx)
+
+**Isi/hasil kedua dokumen Word tersebut belum diverifikasi pada audit ini.** Sebelum mengubah angka PASS/FAIL, cocokkan test ID, tanggal, tester, actual result, versi sistem, serta evidence dengan [matriks 105 E2E](lampiran/03_Test_Cases.csv) dan [matriks 12 Black Box](../Black-box%20Testing/01_Matriks_Black_Box.csv). Hasil yang tidak bisa diverifikasi tetap `NOT RUN` atau `BLOCKED` dengan alasan; jangan memberi `PASS` rekaan.
+
+[Panduan eksekusi dan log QA](../QA%20Execution/README.md) tersedia untuk melengkapi pencatatan dan bukti secara konsisten.
