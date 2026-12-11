@@ -1,0 +1,13 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {validateTicketTitle,createTicket,transitionTicket,ticketSummary} from "../lib/lab/ticket.ts";
+const x={id:"SIM-T1",title:"Contoh bug UI",priority:"LOW",status:"OPEN",createdAt:"2026-12-12T10:00:00Z",updatedAt:"2026-12-12T10:00:00Z"};
+test("TICKET-01: judul terlalu singkat ditolak",()=>assert.ok(validateTicketTitle("A").length));
+test("TICKET-02: judul lebih 120 ditolak",()=>assert.ok(validateTicketTitle("x".repeat(121)).length));
+test("TICKET-03: ticket OPEN baru disimpan",()=>assert.deepEqual(createTicket([],x),[x]));
+test("TICKET-04: duplicate id ditolak",()=>assert.throws(()=>createTicket([x],x)));
+test("TICKET-05: OPEN langsung CLOSED ditolak",()=>assert.throws(()=>transitionTicket([x],x.id,"CLOSED",x.updatedAt)));
+test("TICKET-06: OPEN bisa IN_PROGRESS",()=>assert.equal(transitionTicket([x],x.id,"IN_PROGRESS",x.updatedAt)[0].status,"IN_PROGRESS"));
+test("TICKET-07: IN_PROGRESS boleh CLOSED",()=>{const y={...x,status:"IN_PROGRESS"};assert.equal(transitionTicket([y],y.id,"CLOSED",y.updatedAt)[0].status,"CLOSED");});
+test("TICKET-08: CLOSED final tidak dapat dibuka",()=>assert.throws(()=>transitionTicket([{...x,status:"CLOSED"}],x.id,"OPEN",x.updatedAt)));
+test("TICKET-09: ticket summary konsisten",()=>assert.deepEqual(ticketSummary([x,{...x,id:"SIM-T2",status:"CLOSED"}]),{total:2,open:1,progress:0,closed:1}));

@@ -25,3 +25,7 @@ export function resetDemo():void{for(const key of ["quizzes","attempts","attenda
 import type {SecurityEvent} from "./security";
 export const getSecurityEvents=()=>read<SecurityEvent[]>("security",[]);
 export const setSecurityEvents=(rows:SecurityEvent[])=>write("security",rows);
+
+import type {Ticket} from "./ticket";
+export const getTickets=()=>read<Ticket[]>("tickets",[]);
+export const setTickets=(rows:Ticket[])=>write("tickets",rows);
