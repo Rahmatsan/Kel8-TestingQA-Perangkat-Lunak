@@ -20,7 +20,7 @@ export const getMovements=()=>read<Movement[]>("movements",[]);
 export const setMovements=(rows:Movement[])=>write("movements",rows);
 export const getRole=()=>read<string>("role","viewer");
 export const setRole=(role:string)=>write("role",role);
-export function resetDemo():void{for(const key of ["quizzes","attempts","attendance","movements","security","tickets","leave","candidates","orders","role"])localStorage.removeItem(PREFIX+key);}
+export function resetDemo():void{for(const key of ["quizzes","attempts","attendance","movements","security","tickets","leave","candidates","orders","bins","counts","transfers","inspection","role"])localStorage.removeItem(PREFIX+key);}
 
 import type {SecurityEvent} from "./security";
 export const getSecurityEvents=()=>read<SecurityEvent[]>("security",[]);
@@ -40,3 +40,11 @@ export const setCandidates=(rows:Candidate[])=>write("candidates",rows);
 import {SEED_ORDERS,type Order} from "./orders";
 export const getOrders=()=>read<Order[]>("orders",SEED_ORDERS);
 export const setOrders=(rows:Order[])=>write("orders",rows);
+
+import {INITIAL_BINS,type Bin,type CountResult,type BinTransfer} from "./inventory";
+export const getBins=()=>read<Bin[]>("bins",INITIAL_BINS);
+export const setBins=(rows:Bin[])=>write("bins",rows);
+export const getCounts=()=>read<CountResult[]>("counts",[]);
+export const setCounts=(rows:CountResult[])=>write("counts",rows);
+export const getTransfers=()=>read<BinTransfer[]>("transfers",[]);
+export const setTransfers=(rows:BinTransfer[])=>write("transfers",rows);
