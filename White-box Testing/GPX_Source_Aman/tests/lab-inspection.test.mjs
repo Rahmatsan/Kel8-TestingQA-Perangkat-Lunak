@@ -1,0 +1,14 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {addInspection,inspectionSummary} from "../lib/lab/inspection.ts";
+const row={id:"SIM-I1",area:"SIM-AREA-01",subject:"Peralatan dummy",status:"GOOD",note:"",at:"2026-12-12T00:00:00Z"};
+test("INS-01: inspeksi GOOD disimpan",()=>assert.deepEqual(addInspection([],row),[row]));
+test("INS-02: area tanpa prefix ditolak",()=>assert.throws(()=>addInspection([],{...row,area:"REAL-A"})));
+test("INS-03: objek terlalu pendek ditolak",()=>assert.throws(()=>addInspection([],{...row,subject:"A"})));
+test("INS-04: status invalid ditolak",()=>assert.throws(()=>addInspection([],{...row,status:"PENDING"})));
+test("INS-05: FOLLOW_UP tanpa catatan ditolak",()=>assert.throws(()=>addInspection([],{...row,status:"FOLLOW_UP",note:""})));
+test("INS-06: FOLLOW_UP dengan catatan valid",()=>assert.equal(addInspection([],{...row,status:"FOLLOW_UP",note:"Perlu cek"}).length,1));
+test("INS-07: duplicate ID ditolak",()=>assert.throws(()=>addInspection([row],row)));
+test("INS-08: waktu invalid ditolak",()=>assert.throws(()=>addInspection([],{...row,at:"abc"})));
+test("INS-09: ringkasan kosong nol",()=>assert.deepEqual(inspectionSummary([]),{total:0,good:0,followUp:0}));
+test("INS-10: ringkasan GOOD dan FOLLOW_UP",()=>assert.deepEqual(inspectionSummary([row,{...row,id:"SIM-I2",status:"FOLLOW_UP"}]),{total:2,good:1,followUp:1}));
