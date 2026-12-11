@@ -60,7 +60,9 @@ export function assessmentSummary(rows:Attempt[]){
 }
 export function recordClock(rows:Attendance[],employee:string,date:string,action:"IN"|"OUT",time:string):Attendance[]{
  if(!/^SIM-[A-Za-z0-9_-]{2,30}$/.test(employee))throw new Error("Gunakan kode dummy SIM-XXX.");
- if(!/^\d{4}-\d{2}-\d{2}$/.test(date)||!Number.isFinite(Date.parse(date+"T00:00:00Z")))throw new Error("Tanggal harus valid.");
+ const validFormat=/^\d{4}-\d{2}-\d{2}$/.test(date);
+ const parsed=new Date(date+"T00:00:00Z");
+ if(!validFormat||!Number.isFinite(parsed.getTime())||parsed.toISOString().slice(0,10)!==date)throw new Error("Tanggal harus valid.");
  if(!/^([01]\d|2[0-3]):[0-5]\d$/.test(time))throw new Error("Waktu harus HH:mm.");
  const idx=rows.findIndex(x=>x.employee===employee&&x.date===date);
  if(action==="IN"){
