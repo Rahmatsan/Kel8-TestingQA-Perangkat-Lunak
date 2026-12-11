@@ -1,8 +1,9 @@
-// SKELETON / DEMO, bukan kode halaman produksi GPX.
-// Hanya nama rute; tidak ada database, API internal, atau data pribadi.
-export default function EmptyPage() {
-  return <main>
-    <h1>Overtime Check (Demo)</h1>
-    <p>Struktur halaman contoh untuk White-Box Testing. Tidak terhubung ke data produksi.</p>
-  </main>;
+"use client";
+import {useMemo,useState} from "react";
+import {verifiedOvertimeHours,overtimeMatch} from "../../lib/overtime-hours";
+export default function OvertimeDemo(){
+ const [shift,setShift]=useState("9 Jam"),[start,setStart]=useState("2026-12-10T08:00"),[end,setEnd]=useState("2026-12-10T19:00"),[requested,setRequested]=useState(3);
+ const verified=useMemo(()=>verifiedOvertimeHours(shift,start||null,end||null),[shift,start,end]);
+ const result=useMemo(()=>overtimeMatch(requested,verified),[requested,verified]);
+ return <main className="lab"><div className="top"><p>OVERTIME • WHITE-BOX LAB</p><h1>Pemeriksaan Lembur Dummy</h1><small>Berbasis cuplikan fungsi asli di lib/overtime-hours.ts, dengan waktu buatan.</small></div><section className="panel"><div className="filters"><label>Pola shift<select value={shift} onChange={e=>setShift(e.target.value)}><option value="9 Jam">9 Jam</option><option value="12 Jam">12 Jam</option><option value="INSENTIF - 12 JAM">Insentif 12 Jam</option></select></label><label>Finger Masuk<input type="datetime-local" value={start} onChange={e=>setStart(e.target.value)}/></label><label>Finger Pulang<input type="datetime-local" value={end} onChange={e=>setEnd(e.target.value)}/></label><label>Lembur diajukan (jam)<input type="number" min={0} max={24} step={0.5} value={requested} onChange={e=>setRequested(Number(e.target.value))}/></label></div><section className="stats"><div><b>{verified===null?"Tidak valid":verified}</b><span>Jam lembur terverifikasi</span></div><div><b>{result.shortage??"—"}</b><span>Selisih jam</span></div><div><b>{result.needsApproval?"Perlu cek":"Cocok"}</b><span>Status</span></div></section><p className="result">{result.label}</p><p className="hint">Tujuan QA: periksa kelengkapan Finger, shift 9/12 jam, pembulatan setengah jam, interval lintas hari, dan validasi permohonan. Tidak menjadi keputusan pembayaran sungguhan.</p></section></main>;
 }
