@@ -1,0 +1,13 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {validateOvertimeRequest} from "../lib/lab/overtime-approval.ts";
+import {recordSecurityEvent} from "../lib/lab/security.ts";
+import {workerShiftSummary} from "../lib/lab/daily-worker.ts";
+const overtime={id:"SIM-OT-8",employee:"SIM-001",requested:2,verified:2,status:"PENDING",date:"2026-12-12"};
+const event={id:"x1",person:"SIM-001",action:"OUT",reason:"Latihan",at:"2026-12-12T08:00:00Z"};
+const worker={code:"SIM-DW01",date:"2026-12-12",start:"08:00",end:"20:00",restMinutes:120};
+test("REG-01: tanggal valid overtime diterima",()=>assert.deepEqual(validateOvertimeRequest(overtime),[]));
+test("REG-02: 30 Februari invalid overtime",()=>assert.ok(validateOvertimeRequest({...overtime,date:"2026-02-30"}).length));
+test("REG-03: masuk tanpa keluar ditolak",()=>assert.throws(()=>recordSecurityEvent([],{...event,action:"IN"})));
+test("REG-04: waktu lebih lama dari keluar ditolak",()=>assert.throws(()=>recordSecurityEvent([event],{...event,id:"x2",action:"IN",at:"2026-12-12T07:30:00Z"})));
+test("REG-05: tanggal 30 Februari invalid daily worker",()=>assert.throws(()=>workerShiftSummary({...worker,date:"2026-02-30"})));
