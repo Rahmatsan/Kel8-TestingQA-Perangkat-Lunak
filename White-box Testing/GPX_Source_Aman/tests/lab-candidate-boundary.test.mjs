@@ -1,0 +1,14 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {addCandidate,advanceCandidate,filterCandidates,candidateSummary} from "../lib/lab/candidates.ts";
+const sample={id:"SIM-C15",label:"Peserta Dummy",role:"Operator Dummy",status:"SCREENING",createdAt:"2026-12-12T00:00:00Z"};
+test("CAND-B01: label 2 karakter ditolak",()=>assert.throws(()=>addCandidate([],{...sample,label:"AB"})));
+test("CAND-B02: label 3 karakter diterima",()=>assert.equal(addCandidate([],{...sample,label:"ABC"}).length,1));
+test("CAND-B03: label lebih 60 karakter ditolak",()=>assert.throws(()=>addCandidate([],{...sample,label:"A".repeat(61)})));
+test("CAND-B04: role kosong ditolak",()=>assert.throws(()=>addCandidate([],{...sample,role:" " })));
+test("CAND-B05: status awal selain SCREENING ditolak",()=>assert.throws(()=>addCandidate([],{...sample,status:"INTERVIEW"})));
+test("CAND-B06: screening boleh langsung rejected",()=>assert.equal(advanceCandidate([sample],sample.id,"REJECTED")[0].status,"REJECTED"));
+test("CAND-B07: interview lalu approved",()=>{const a=advanceCandidate([sample],sample.id,"INTERVIEW");assert.equal(advanceCandidate(a,sample.id,"APPROVED")[0].status,"APPROVED");});
+test("CAND-B08: kandidat rejected tetap final",()=>assert.throws(()=>advanceCandidate([{...sample,status:"REJECTED"}],sample.id,"INTERVIEW")));
+test("CAND-B09: filter case-insensitive terhadap posisi",()=>assert.equal(filterCandidates([sample],"operator","").length,1));
+test("CAND-B10: ringkasan menghitung empat status",()=>{const rows=["SCREENING","INTERVIEW","APPROVED","REJECTED"].map((status,i)=>({...sample,id:"SIM-C"+(20+i),status}));assert.deepEqual(candidateSummary(rows),{total:4,screening:1,interview:1,approved:1,rejected:1});});
