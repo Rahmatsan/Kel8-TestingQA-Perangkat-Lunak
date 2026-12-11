@@ -20,7 +20,7 @@ export const getMovements=()=>read<Movement[]>("movements",[]);
 export const setMovements=(rows:Movement[])=>write("movements",rows);
 export const getRole=()=>read<string>("role","viewer");
 export const setRole=(role:string)=>write("role",role);
-export function resetDemo():void{for(const key of ["quizzes","attempts","attendance","movements","security","tickets","role"])localStorage.removeItem(PREFIX+key);}
+export function resetDemo():void{for(const key of ["quizzes","attempts","attendance","movements","security","tickets","leave","candidates","role"])localStorage.removeItem(PREFIX+key);}
 
 import type {SecurityEvent} from "./security";
 export const getSecurityEvents=()=>read<SecurityEvent[]>("security",[]);
@@ -29,3 +29,10 @@ export const setSecurityEvents=(rows:SecurityEvent[])=>write("security",rows);
 import type {Ticket} from "./ticket";
 export const getTickets=()=>read<Ticket[]>("tickets",[]);
 export const setTickets=(rows:Ticket[])=>write("tickets",rows);
+
+import type {LeaveRequest} from "./leave";
+import type {Candidate} from "./candidates";
+export const getLeaveRequests=()=>read<LeaveRequest[]>("leave",[]);
+export const setLeaveRequests=(rows:LeaveRequest[])=>write("leave",rows);
+export const getCandidates=()=>read<Candidate[]>("candidates",[]);
+export const setCandidates=(rows:Candidate[])=>write("candidates",rows);
