@@ -1,0 +1,12 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {validateSecurityEvent,recordSecurityEvent,securitySummary} from "../lib/lab/security.ts";
+const out={id:"1",person:"SIM-001",action:"OUT",reason:"Dummy",at:"2026-12-12T08:00:00Z"};
+test("SEC-01: ID dummy wajib",()=>assert.ok(validateSecurityEvent("123","OUT","Dummy",out.at).length));
+test("SEC-02: arah harus IN/OUT",()=>assert.ok(validateSecurityEvent("SIM-001","DELETE","Dummy",out.at).length));
+test("SEC-03: alasan kosong ditolak",()=>assert.ok(validateSecurityEvent("SIM-001","OUT"," ",out.at).length));
+test("SEC-04: waktu invalid ditolak",()=>assert.ok(validateSecurityEvent("SIM-001","OUT","A","bad-date").length));
+test("SEC-05: keluar valid tersimpan",()=>assert.deepEqual(recordSecurityEvent([],out),[out]));
+test("SEC-06: keluar ganda ditolak",()=>assert.throws(()=>recordSecurityEvent([out],{...out,id:"2",at:"2026-12-12T09:00:00Z"})));
+test("SEC-07: setelah keluar boleh masuk",()=>{const next=recordSecurityEvent([out],{id:"2",person:"SIM-001",action:"IN",reason:"Kembali",at:"2026-12-12T09:00:00Z"});assert.equal(next.length,2);});
+test("SEC-08: ringkasan menghitung identitas unik",()=>assert.deepEqual(securitySummary([out,{...out,id:"2",action:"IN"}]),{total:2,out:1,in:1,unique:1}));
