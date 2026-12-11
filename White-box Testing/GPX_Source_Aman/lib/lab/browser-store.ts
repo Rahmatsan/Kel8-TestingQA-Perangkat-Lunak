@@ -1,0 +1,23 @@
+"use client";
+// Browser-only, data dummy tersimpan di localStorage pengguna, tidak ada backend Supabase.
+import {EXAMPLE_QUIZZES,type Quiz,type Attempt,type Attendance,type Movement} from "./domain";
+const PREFIX="gpx-whitebox-local-v2:";
+function read<T>(key:string,fallback:T):T{
+ if(typeof window==="undefined")return fallback;
+ try{const value=localStorage.getItem(PREFIX+key);return value?JSON.parse(value) as T:fallback;}catch{return fallback;}
+}
+function write<T>(key:string,value:T):void{
+ if(typeof window==="undefined")return;
+ localStorage.setItem(PREFIX+key,JSON.stringify(value));
+}
+export const getQuizzes=()=>read<Quiz[]>("quizzes",EXAMPLE_QUIZZES);
+export const setQuizzes=(rows:Quiz[])=>write("quizzes",rows);
+export const getAttempts=()=>read<Attempt[]>("attempts",[]);
+export const setAttempts=(rows:Attempt[])=>write("attempts",rows);
+export const getAttendance=()=>read<Attendance[]>("attendance",[]);
+export const setAttendance=(rows:Attendance[])=>write("attendance",rows);
+export const getMovements=()=>read<Movement[]>("movements",[]);
+export const setMovements=(rows:Movement[])=>write("movements",rows);
+export const getRole=()=>read<string>("role","viewer");
+export const setRole=(role:string)=>write("role",role);
+export function resetDemo():void{for(const key of ["quizzes","attempts","attendance","movements","role"])localStorage.removeItem(PREFIX+key);}
