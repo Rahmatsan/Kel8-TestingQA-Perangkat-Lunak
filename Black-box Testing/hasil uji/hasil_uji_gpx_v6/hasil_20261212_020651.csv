@@ -1,0 +1,26 @@
+﻿page,finding,status,links,buttons,fields,forms,tables,screenshot
+https://gudangpembangunan.up.railway.app/dashboard,PAGE_INSPECTED,HTTP response recorded in network log,44,41,4,0,0,hasil_uji_gpx_v6\page_01__dashboard.png
+https://gudangpembangunan.up.railway.app/attendance-archive,PAGE_INSPECTED,HTTP response recorded in network log,0,0,0,0,0,hasil_uji_gpx_v6\page_02__attendance-archive.png
+https://gudangpembangunan.up.railway.app/attendance-recap,PAGE_INSPECTED,HTTP response recorded in network log,20,12,10,0,1,hasil_uji_gpx_v6\page_03__attendance-recap.png
+https://gudangpembangunan.up.railway.app/annual-leave,PAGE_INSPECTED,HTTP response recorded in network log,20,10,2,0,0,hasil_uji_gpx_v6\page_04__annual-leave.png
+https://gudangpembangunan.up.railway.app/overtime-check,PAGE_INSPECTED,HTTP response recorded in network log,21,9,1,0,0,hasil_uji_gpx_v6\page_05__overtime-check.png
+https://gudangpembangunan.up.railway.app/overtime-approval,PAGE_INSPECTED,HTTP response recorded in network log,0,0,0,0,0,hasil_uji_gpx_v6\page_06__overtime-approval.png
+https://gudangpembangunan.up.railway.app/training/materials,PAGE_INSPECTED,HTTP response recorded in network log,0,0,2,0,0,hasil_uji_gpx_v6\page_07__training_materials.png
+https://gudangpembangunan.up.railway.app/training/quiz,PAGE_INSPECTED,HTTP response recorded in network log,20,8,1,0,0,hasil_uji_gpx_v6\page_08__training_quiz.png
+https://gudangpembangunan.up.railway.app/ticket/input,PAGE_INSPECTED,HTTP response recorded in network log,0,0,0,0,0,hasil_uji_gpx_v6\page_09__ticket_input.png
+https://gudangpembangunan.up.railway.app/ticket/recap,PAGE_INSPECTED,HTTP response recorded in network log,20,10,4,0,1,hasil_uji_gpx_v6\page_10__ticket_recap.png
+https://gudangpembangunan.up.railway.app/rekap-output,PAGE_INSPECTED,HTTP response recorded in network log,21,17,7,0,1,hasil_uji_gpx_v6\page_11__rekap-output.png
+https://gudangpembangunan.up.railway.app/top-ranking,PAGE_INSPECTED,HTTP response recorded in network log,21,9,5,0,4,hasil_uji_gpx_v6\page_12__top-ranking.png
+https://gudangpembangunan.up.railway.app/packer-attendance?team=Team%20A,PAGE_INSPECTED,HTTP response recorded in network log,21,110,203,0,0,hasil_uji_gpx_v6\page_13__packer-attendance.png
+https://gudangpembangunan.up.railway.app/picker-attendance?team=Team%20A,PAGE_INSPECTED,HTTP response recorded in network log,21,30,23,0,0,hasil_uji_gpx_v6\page_14__picker-attendance.png
+https://gudangpembangunan.up.railway.app/izin?team=Team%20A,PAGE_INSPECTED,HTTP response recorded in network log,21,60,153,0,0,hasil_uji_gpx_v6\page_15__izin.png
+https://gudangpembangunan.up.railway.app/upload-b2c,PAGE_INSPECTED,HTTP response recorded in network log,21,11,4,0,0,hasil_uji_gpx_v6\page_16__upload-b2c.png
+https://gudangpembangunan.up.railway.app/inbound-finished-goods,PAGE_INSPECTED,HTTP response recorded in network log,23,14,1,0,0,hasil_uji_gpx_v6\page_17__inbound-finished-goods.png
+https://gudangpembangunan.up.railway.app/inbound-free-gift,PAGE_INSPECTED,HTTP response recorded in network log,23,14,1,0,0,hasil_uji_gpx_v6\page_18__inbound-free-gift.png
+https://gudangpembangunan.up.railway.app/inbound-consumables,PAGE_INSPECTED,HTTP response recorded in network log,23,14,1,0,0,hasil_uji_gpx_v6\page_19__inbound-consumables.png
+https://gudangpembangunan.up.railway.app/dashboard-attendance,PAGE_INSPECTED,HTTP response recorded in network log,24,14,3,0,0,hasil_uji_gpx_v6\page_20__dashboard-attendance.png
+https://gudangpembangunan.up.railway.app/dashboard-outbound,PAGE_INSPECTED,HTTP response recorded in network log,27,20,1,0,1,hasil_uji_gpx_v6\page_21__dashboard-outbound.png
+https://gudangpembangunan.up.railway.app/dashboard-customer-complain,PAGE_INSPECTED,HTTP response recorded in network log,21,15,3,0,0,hasil_uji_gpx_v6\page_22__dashboard-customer-complain.png
+https://gudangpembangunan.up.railway.app/dashboard-cancel,PAGE_INSPECTED,HTTP response recorded in network log,21,15,5,0,0,hasil_uji_gpx_v6\page_23__dashboard-cancel.png
+https://gudangpembangunan.up.railway.app/dashboard-retur,PAGE_INSPECTED,HTTP response recorded in network log,21,15,4,0,0,hasil_uji_gpx_v6\page_24__dashboard-retur.png
+https://gudangpembangunan.up.railway.app/dashboard-fifo-dispatch,PAGE_INSPECTED,HTTP response recorded in network log,21,13,4,0,0,hasil_uji_gpx_v6\page_25__dashboard-fifo-dispatch.png

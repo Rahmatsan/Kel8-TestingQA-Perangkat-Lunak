@@ -1,0 +1,1 @@
+GPX V6 - Authenticated UI inventory (read-only)\nTarget: https://gudangpembangunan.up.railway.app\nTanggal: 20261212_020651\nLogin terindikasi berhasil: True\nHalaman diperiksa: 25 (batas 25)\nEvent network: 877\nConsole errors: 2\nUncaught page errors: 0\nTidak ada form yang dikirim dan tidak ada tombol aksi yang diklik setelah login.\n
