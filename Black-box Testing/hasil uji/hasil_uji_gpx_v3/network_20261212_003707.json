@@ -1,0 +1,171 @@
+[
+  {
+    "event": "request",
+    "method": "GET",
+    "url": "https://gudangpembangunan.up.railway.app/login",
+    "resource_type": "document",
+    "same_site": true
+  },
+  {
+    "event": "response",
+    "status": 200,
+    "url": "https://gudangpembangunan.up.railway.app/login",
+    "same_site": true
+  },
+  {
+    "event": "request",
+    "method": "GET",
+    "url": "https://gudangpembangunan.up.railway.app/_next/static/media/36966cca54120369-s.p.woff2",
+    "resource_type": "font",
+    "same_site": true
+  },
+  {
+    "event": "request",
+    "method": "GET",
+    "url": "https://gudangpembangunan.up.railway.app/_next/static/media/8760c4774489e4ba-s.p.woff2",
+    "resource_type": "font",
+    "same_site": true
+  },
+  {
+    "event": "request",
+    "method": "GET",
+    "url": "https://gudangpembangunan.up.railway.app/_next/static/css/760737b8f7cfc516.css",
+    "resource_type": "stylesheet",
+    "same_site": true
+  },
+  {
+    "event": "request",
+    "method": "GET",
+    "url": "https://gudangpembangunan.up.railway.app/_next/static/css/fd3cddc4e06a57f6.css",
+    "resource_type": "stylesheet",
+    "same_site": true
+  },
+  {
+    "event": "request",
+    "method": "GET",
+    "url": "https://gudangpembangunan.up.railway.app/_next/static/chunks/webpack-d2987ceaf6984b8d.js",
+    "resource_type": "script",
+    "same_site": true
+  },
+  {
+    "event": "request",
+    "method": "GET",
+    "url": "https://gudangpembangunan.up.railway.app/_next/static/chunks/4bd1b696-e356ca5ba0218e27.js",
+    "resource_type": "script",
+    "same_site": true
+  },
+  {
+    "event": "request",
+    "method": "GET",
+    "url": "https://gudangpembangunan.up.railway.app/_next/static/chunks/3794-074ce8c0161d74f6.js",
+    "resource_type": "script",
+    "same_site": true
+  },
+  {
+    "event": "request",
+    "method": "GET",
+    "url": "https://gudangpembangunan.up.railway.app/_next/static/chunks/main-app-dd34b0e775cca20f.js",
+    "resource_type": "script",
+    "same_site": true
+  },
+  {
+    "event": "request",
+    "method": "GET",
+    "url": "https://gudangpembangunan.up.railway.app/_next/static/chunks/3148-c384baacfd6cb3d6.js",
+    "resource_type": "script",
+    "same_site": true
+  },
+  {
+    "event": "request",
+    "method": "GET",
+    "url": "https://gudangpembangunan.up.railway.app/_next/static/chunks/app/layout-402f7bdf73b7289d.js",
+    "resource_type": "script",
+    "same_site": true
+  },
+  {
+    "event": "request",
+    "method": "GET",
+    "url": "https://gudangpembangunan.up.railway.app/_next/static/chunks/app/login/page-5fbd549661a2ceaf.js",
+    "resource_type": "script",
+    "same_site": true
+  },
+  {
+    "event": "response",
+    "status": 200,
+    "url": "https://gudangpembangunan.up.railway.app/_next/static/chunks/3148-c384baacfd6cb3d6.js",
+    "same_site": true
+  },
+  {
+    "event": "response",
+    "status": 200,
+    "url": "https://gudangpembangunan.up.railway.app/_next/static/chunks/webpack-d2987ceaf6984b8d.js",
+    "same_site": true
+  },
+  {
+    "event": "response",
+    "status": 200,
+    "url": "https://gudangpembangunan.up.railway.app/_next/static/chunks/app/layout-402f7bdf73b7289d.js",
+    "same_site": true
+  },
+  {
+    "event": "response",
+    "status": 200,
+    "url": "https://gudangpembangunan.up.railway.app/_next/static/css/760737b8f7cfc516.css",
+    "same_site": true
+  },
+  {
+    "event": "response",
+    "status": 200,
+    "url": "https://gudangpembangunan.up.railway.app/_next/static/css/fd3cddc4e06a57f6.css",
+    "same_site": true
+  },
+  {
+    "event": "response",
+    "status": 200,
+    "url": "https://gudangpembangunan.up.railway.app/_next/static/chunks/main-app-dd34b0e775cca20f.js",
+    "same_site": true
+  },
+  {
+    "event": "response",
+    "status": 200,
+    "url": "https://gudangpembangunan.up.railway.app/_next/static/media/8760c4774489e4ba-s.p.woff2",
+    "same_site": true
+  },
+  {
+    "event": "response",
+    "status": 200,
+    "url": "https://gudangpembangunan.up.railway.app/_next/static/media/36966cca54120369-s.p.woff2",
+    "same_site": true
+  },
+  {
+    "event": "response",
+    "status": 200,
+    "url": "https://gudangpembangunan.up.railway.app/_next/static/chunks/app/login/page-5fbd549661a2ceaf.js",
+    "same_site": true
+  },
+  {
+    "event": "response",
+    "status": 200,
+    "url": "https://gudangpembangunan.up.railway.app/_next/static/chunks/3794-074ce8c0161d74f6.js",
+    "same_site": true
+  },
+  {
+    "event": "response",
+    "status": 200,
+    "url": "https://gudangpembangunan.up.railway.app/_next/static/chunks/4bd1b696-e356ca5ba0218e27.js",
+    "same_site": true
+  },
+  {
+    "event": "request",
+    "method": "GET",
+    "url": "https://gudangpembangunan.up.railway.app/api/auth/me",
+    "resource_type": "fetch",
+    "same_site": true
+  },
+  {
+    "event": "response",
+    "status": 401,
+    "url": "https://gudangpembangunan.up.railway.app/api/auth/me",
+    "same_site": true
+  }
+]

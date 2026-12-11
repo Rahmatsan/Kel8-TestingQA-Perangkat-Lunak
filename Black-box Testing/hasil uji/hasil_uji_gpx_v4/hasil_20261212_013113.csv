@@ -1,0 +1,8 @@
+﻿id,category,result,detail,timestamp
+V4-01,Login page,PASS,HTTP=200; DOM=1.40s; URL=https://gudangpembangunan.up.railway.app/login,2026-12-12T01:31:33
+V4-02,Login controls,PASS,user fields=1; password fields=1,2026-12-12T01:31:34
+V4-03,Fill credentials,PASS,Filled only; credentials not recorded.,2026-12-12T01:31:34
+V4-04,Login button,PASS,buttons=1,2026-12-12T01:31:34
+V4-05,Login outcome,PASS,URL=https://gudangpembangunan.up.railway.app/dashboard; title=GPX | Gudang Pembangunan Excellence; password field=0; heuristic=possibly logged in,2026-12-12T01:31:36
+V4-06,Screenshot,PASS,hasil_uji_gpx_v4\halaman_setelah_login_20261212_013113.png,2026-12-12T01:31:37
+V4-07,Page structure,INFO,links=44; buttons=41; inputs=4,2026-12-12T01:31:37

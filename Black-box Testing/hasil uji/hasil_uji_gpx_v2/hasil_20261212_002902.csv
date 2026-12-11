@@ -1,0 +1,13 @@
+﻿test_id,category,url,status,detail,response_seconds
+PUB-01,Availability,https://gudangpembangunan.up.railway.app/login,PASS,HTTP 200; final URL=https://gudangpembangunan.up.railway.app/login,0.446
+SEC-HDR-HSTS,Security Headers,https://gudangpembangunan.up.railway.app/login,INFO,Header Strict-Transport-Security tidak ditemukan pada respons ini,
+SEC-HDR-CSP,Security Headers,https://gudangpembangunan.up.railway.app/login,INFO,Header Content-Security-Policy tidak ditemukan pada respons ini,
+SEC-HDR-X-Frame-Options,Security Headers,https://gudangpembangunan.up.railway.app/login,PASS,X-Frame-Options: SAMEORIGIN,
+SEC-HDR-X-Content-Type-Options,Security Headers,https://gudangpembangunan.up.railway.app/login,PASS,X-Content-Type-Options: nosniff,
+SEC-HDR-Referrer-Policy,Security Headers,https://gudangpembangunan.up.railway.app/login,PASS,Referrer-Policy: same-origin,
+SEC-HDR-Permissions-Policy,Security Headers,https://gudangpembangunan.up.railway.app/login,INFO,Header Permissions-Policy tidak ditemukan pada respons ini,
+SEC-COOKIE,Cookie,https://gudangpembangunan.up.railway.app/login,INFO,Tidak ada Set-Cookie pada respons awal,
+PUB-02,Public files,https://gudangpembangunan.up.railway.app/robots.txt,INFO,HTTP 404; content-type=text/html; charset=utf-8,0.24
+PUB-03,Public files,https://gudangpembangunan.up.railway.app/sitemap.xml,INFO,HTTP 404; content-type=text/html; charset=utf-8,0.236
+CRAWL,Page mapping,https://gudangpembangunan.up.railway.app/login,PASS,HTTP 200; final URL=https://gudangpembangunan.up.railway.app/login; type=text/html; charset=utf-8,0.24
+HTML-INFO,Page elements,https://gudangpembangunan.up.railway.app/login,INFO,Title=GPX | Gudang Pembangunan Excellence; forms=0; input/button/select/textarea=3,

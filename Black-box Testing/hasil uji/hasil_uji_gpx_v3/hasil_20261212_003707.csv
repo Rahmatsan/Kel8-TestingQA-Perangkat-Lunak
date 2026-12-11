@@ -1,0 +1,15 @@
+﻿test_id,category,status,detail
+BROWSER-01,Navigation,PASS,HTTP=200; final_url=https://gudangpembangunan.up.railway.app/login; domcontentloaded_seconds=3.289
+HTTP-01,HTTP,INFO,Main response status=200; content_type=text/html; charset=utf-8
+SEC-HSTS,Security Headers,INFO,strict-transport-security: tidak ditemukan pada respons utama
+SEC-CSP,Security Headers,INFO,content-security-policy: tidak ditemukan pada respons utama
+SEC-X-Frame-Options,Security Headers,PASS,x-frame-options: SAMEORIGIN
+SEC-X-Content-Type-Options,Security Headers,PASS,x-content-type-options: nosniff
+SEC-Referrer-Policy,Security Headers,PASS,referrer-policy: same-origin
+SEC-Permissions-Policy,Security Headers,INFO,permissions-policy: tidak ditemukan pada respons utama
+DOM-01,Rendered DOM,INFO,title='GPX | Gudang Pembangunan Excellence'; links=0; buttons=1; inputs=2; forms=0; navigation_elements=0
+COOKIE-01,Cookies,INFO,Jumlah cookie browser context: 0
+SCREENSHOT-01,Evidence,PASS,Screenshot disimpan: login_20261212_003707.png
+JS-CONSOLE,JavaScript,INFO,Jumlah console error: 1
+JS-PAGEERROR,JavaScript,INFO,Jumlah uncaught page error: 0
+NET-FAILED,Network,INFO,Jumlah request gagal: 0

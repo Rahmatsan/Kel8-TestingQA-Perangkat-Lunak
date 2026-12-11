@@ -1,0 +1,182 @@
+[
+  {
+    "id": "W01",
+    "judul": "Halaman login dapat diakses",
+    "iso25010": "Functional suitability",
+    "expected": "HTTP 200",
+    "actual": "HTTP 200, 0.93s",
+    "status": "PASS",
+    "evidence": "hasil_uji_gpx\\screenshots\\W01.png",
+    "waktu": "2026-12-11T23:59:35"
+  },
+  {
+    "id": "W02",
+    "judul": "Waktu muat halaman login <= 3 detik",
+    "iso25010": "Performance efficiency / Time behaviour",
+    "expected": "<= 3 s",
+    "actual": "0.93s",
+    "status": "PASS",
+    "evidence": "",
+    "waktu": "2026-12-11T23:59:35"
+  },
+  {
+    "id": "W03.1",
+    "judul": "Security header strict-transport-security (HSTS)",
+    "iso25010": "Security / Confidentiality, Integrity",
+    "expected": "Header ada",
+    "actual": "TIDAK ADA",
+    "status": "FAIL",
+    "evidence": "",
+    "waktu": "2026-12-11T23:59:35"
+  },
+  {
+    "id": "W03.2",
+    "judul": "Security header content-security-policy (CSP)",
+    "iso25010": "Security / Confidentiality, Integrity",
+    "expected": "Header ada",
+    "actual": "TIDAK ADA",
+    "status": "FAIL",
+    "evidence": "",
+    "waktu": "2026-12-11T23:59:35"
+  },
+  {
+    "id": "W03.3",
+    "judul": "Security header x-frame-options (anti-clickjacking)",
+    "iso25010": "Security / Confidentiality, Integrity",
+    "expected": "Header ada",
+    "actual": "SAMEORIGIN",
+    "status": "PASS",
+    "evidence": "",
+    "waktu": "2026-12-11T23:59:35"
+  },
+  {
+    "id": "W03.4",
+    "judul": "Security header x-content-type-options (nosniff)",
+    "iso25010": "Security / Confidentiality, Integrity",
+    "expected": "Header ada",
+    "actual": "nosniff",
+    "status": "PASS",
+    "evidence": "",
+    "waktu": "2026-12-11T23:59:35"
+  },
+  {
+    "id": "W03.5",
+    "judul": "Security header referrer-policy (referrer)",
+    "iso25010": "Security / Confidentiality, Integrity",
+    "expected": "Header ada",
+    "actual": "same-origin",
+    "status": "PASS",
+    "evidence": "",
+    "waktu": "2026-12-11T23:59:35"
+  },
+  {
+    "id": "W04",
+    "judul": "HTTP dialihkan ke HTTPS",
+    "iso25010": "Security / Confidentiality",
+    "expected": "3xx ke https://",
+    "actual": "301 https://gudangpembangunan.up.railway.app/login",
+    "status": "PASS",
+    "evidence": "",
+    "waktu": "2026-12-11T23:59:35"
+  },
+  {
+    "id": "W05",
+    "judul": "Field password tersamar (type=password)",
+    "iso25010": "Security / Confidentiality",
+    "expected": "1 field password",
+    "actual": "1",
+    "status": "PASS",
+    "evidence": "",
+    "waktu": "2026-12-11T23:59:35"
+  },
+  {
+    "id": "W06",
+    "judul": "Login ditolak: Username & password kosong",
+    "iso25010": "Security / Authenticity; Interaction capability / User error protection",
+    "expected": "Tetap di /login + pesan kesalahan jelas",
+    "actual": "{'url': 'https://gudangpembangunan.up.railway.app/login', 'dur': 1.55, 'validasi': {'user': '', 'pwd': ''}, 'pesan': 'Username wajib diisi.', 'evidence': 'hasil_uji_gpx\\\\screenshots\\\\W06.png'}",
+    "status": "PASS",
+    "evidence": "hasil_uji_gpx\\screenshots\\W06.png",
+    "waktu": "2026-12-11T23:59:38"
+  },
+  {
+    "id": "W07",
+    "judul": "Login ditolak: Username kosong",
+    "iso25010": "Security / Authenticity; Interaction capability / User error protection",
+    "expected": "Tetap di /login + pesan kesalahan jelas",
+    "actual": "{'url': 'https://gudangpembangunan.up.railway.app/login', 'dur': 1.82, 'validasi': {'user': '', 'pwd': ''}, 'pesan': 'Username wajib diisi.', 'evidence': 'hasil_uji_gpx\\\\screenshots\\\\W07.png'}",
+    "status": "PASS",
+    "evidence": "hasil_uji_gpx\\screenshots\\W07.png",
+    "waktu": "2026-12-11T23:59:42"
+  },
+  {
+    "id": "W08",
+    "judul": "Login ditolak: Password kosong",
+    "iso25010": "Security / Authenticity; Interaction capability / User error protection",
+    "expected": "Tetap di /login + pesan kesalahan jelas",
+    "actual": "{'url': 'https://gudangpembangunan.up.railway.app/login', 'dur': 1.55, 'validasi': {'user': '', 'pwd': ''}, 'pesan': 'Password wajib diisi.', 'evidence': 'hasil_uji_gpx\\\\screenshots\\\\W08.png'}",
+    "status": "PASS",
+    "evidence": "hasil_uji_gpx\\screenshots\\W08.png",
+    "waktu": "2026-12-11T23:59:45"
+  },
+  {
+    "id": "W09",
+    "judul": "Login ditolak: Password salah",
+    "iso25010": "Security / Authenticity; Interaction capability / User error protection",
+    "expected": "Tetap di /login + pesan kesalahan jelas",
+    "actual": "{'url': 'https://gudangpembangunan.up.railway.app/login', 'dur': 1.57, 'validasi': {'user': '', 'pwd': ''}, 'pesan': 'Username atau password salah.', 'evidence': 'hasil_uji_gpx\\\\screenshots\\\\W09.png'}",
+    "status": "PASS",
+    "evidence": "hasil_uji_gpx\\screenshots\\W09.png",
+    "waktu": "2026-12-11T23:59:48"
+  },
+  {
+    "id": "W10",
+    "judul": "Login ditolak: Username tidak terdaftar",
+    "iso25010": "Security / Authenticity; Interaction capability / User error protection",
+    "expected": "Tetap di /login + pesan kesalahan jelas",
+    "actual": "{'url': 'https://gudangpembangunan.up.railway.app/login', 'dur': 1.55, 'validasi': {'user': '', 'pwd': ''}, 'pesan': 'Username atau password salah.', 'evidence': 'hasil_uji_gpx\\\\screenshots\\\\W10.png'}",
+    "status": "PASS",
+    "evidence": "hasil_uji_gpx\\screenshots\\W10.png",
+    "waktu": "2026-12-11T23:59:51"
+  },
+  {
+    "id": "W11",
+    "judul": "Login ditolak: Username hanya spasi",
+    "iso25010": "Security / Authenticity; Interaction capability / User error protection",
+    "expected": "Tetap di /login + pesan kesalahan jelas",
+    "actual": "{'url': 'https://gudangpembangunan.up.railway.app/login', 'dur': 1.71, 'validasi': {'user': '', 'pwd': ''}, 'pesan': 'Username wajib diisi.', 'evidence': 'hasil_uji_gpx\\\\screenshots\\\\W11.png'}",
+    "status": "PASS",
+    "evidence": "hasil_uji_gpx\\screenshots\\W11.png",
+    "waktu": "2026-12-11T23:59:55"
+  },
+  {
+    "id": "W12",
+    "judul": "Username beda huruf besar/kecil (observasi)",
+    "iso25010": "Functional suitability",
+    "expected": "Dicatat (perlu aturan bisnis)",
+    "actual": "{'url': 'https://gudangpembangunan.up.railway.app/login', 'dur': 1.55, 'validasi': {'user': '', 'pwd': ''}, 'pesan': 'Username atau password salah.', 'evidence': 'hasil_uji_gpx\\\\screenshots\\\\W12.png'}",
+    "status": "INFO",
+    "evidence": "hasil_uji_gpx\\screenshots\\W12.png",
+    "waktu": "2026-12-11T23:59:58"
+  },
+  {
+    "id": "W14",
+    "judul": "Login dengan kredensial valid",
+    "iso25010": "Functional suitability / Correctness",
+    "expected": "Diarahkan keluar dari /login",
+    "actual": "{'url': 'https://gudangpembangunan.up.railway.app/login', 'dur': 1.55, 'validasi': {'user': '', 'pwd': ''}, 'pesan': 'Username atau password salah.', 'evidence': 'hasil_uji_gpx\\\\screenshots\\\\W14.png'}",
+    "status": "FAIL",
+    "evidence": "hasil_uji_gpx\\screenshots\\W14.png",
+    "waktu": "2026-12-12T00:00:04"
+  },
+  {
+    "id": "W15",
+    "judul": "Waktu proses login <= 5 detik",
+    "iso25010": "Performance efficiency / Time behaviour",
+    "expected": "<= 5 s",
+    "actual": "1.55s",
+    "status": "PASS",
+    "evidence": "",
+    "waktu": "2026-12-12T00:00:04"
+  }
+]

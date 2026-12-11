@@ -1,0 +1,28 @@
+﻿id,category,result,detail,timestamp
+V5-01,Login page,PASS,HTTP=200; URL=https://gudangpembangunan.up.railway.app/login,2026-12-12T01:44:29
+V5-02,Login outcome,PASS,URL akhir=https://gudangpembangunan.up.railway.app/dashboard; heuristic=login tampak berhasil,2026-12-12T01:44:32
+V5-P01,Page inspection,PASS,HTTP=200; title=GPX | Gudang Pembangunan Excellence; URL=https://gudangpembangunan.up.railway.app/dashboard; links=44; buttons=43; inputs=4,2026-12-12T01:44:38
+V5-P02,Page inspection,PASS,HTTP=200; title=GPX | Gudang Pembangunan Excellence; URL=https://gudangpembangunan.up.railway.app/attendance-archive; links=20; buttons=9; inputs=4,2026-12-12T01:44:43
+V5-P03,Page inspection,PASS,HTTP=200; title=GPX | Gudang Pembangunan Excellence; URL=https://gudangpembangunan.up.railway.app/attendance-recap; links=20; buttons=12; inputs=10,2026-12-12T01:44:47
+V5-P04,Page inspection,PASS,HTTP=200; title=GPX | Gudang Pembangunan Excellence; URL=https://gudangpembangunan.up.railway.app/annual-leave; links=20; buttons=10; inputs=2,2026-12-12T01:44:51
+V5-P05,Page inspection,PASS,HTTP=200; title=GPX | Gudang Pembangunan Excellence; URL=https://gudangpembangunan.up.railway.app/overtime-check; links=21; buttons=10; inputs=3,2026-12-12T01:44:55
+V5-P06,Page inspection,PASS,HTTP=200; title=GPX | Gudang Pembangunan Excellence; URL=https://gudangpembangunan.up.railway.app/overtime-approval; links=20; buttons=14; inputs=11,2026-12-12T01:44:58
+V5-P07,Page inspection,PASS,HTTP=200; title=GPX | Gudang Pembangunan Excellence; URL=https://gudangpembangunan.up.railway.app/training/materials; links=27; buttons=8; inputs=3,2026-12-12T01:45:02
+V5-P08,Page inspection,PASS,HTTP=200; title=GPX | Gudang Pembangunan Excellence; URL=https://gudangpembangunan.up.railway.app/training/quiz; links=20; buttons=8; inputs=1,2026-12-12T01:45:06
+V5-P09,Page inspection,PASS,HTTP=200; title=GPX | Gudang Pembangunan Excellence; URL=https://gudangpembangunan.up.railway.app/ticket/input; links=20; buttons=12; inputs=8,2026-12-12T01:45:12
+V5-P10,Page inspection,PASS,HTTP=200; title=GPX | Gudang Pembangunan Excellence; URL=https://gudangpembangunan.up.railway.app/ticket/recap; links=150; buttons=10; inputs=4,2026-12-12T01:45:21
+V5-P11,Page inspection,PASS,HTTP=200; title=GPX | Gudang Pembangunan Excellence; URL=https://gudangpembangunan.up.railway.app/rekap-output; links=21; buttons=17; inputs=7,2026-12-12T01:45:27
+V5-P12,Page inspection,PASS,HTTP=200; title=GPX | Gudang Pembangunan Excellence; URL=https://gudangpembangunan.up.railway.app/top-ranking; links=21; buttons=9; inputs=5,2026-12-12T01:45:31
+V5-P13,Page inspection,PASS,HTTP=200; title=GPX | Gudang Pembangunan Excellence; URL=https://gudangpembangunan.up.railway.app/packer-attendance?team=Team%20A; links=21; buttons=100; inputs=100,2026-12-12T01:45:37
+V5-P14,Page inspection,PASS,HTTP=200; title=GPX | Gudang Pembangunan Excellence; URL=https://gudangpembangunan.up.railway.app/picker-attendance?team=Team%20A; links=21; buttons=30; inputs=23,2026-12-12T01:45:41
+V5-P15,Page inspection,PASS,HTTP=200; title=GPX | Gudang Pembangunan Excellence; URL=https://gudangpembangunan.up.railway.app/izin?team=Team%20A; links=21; buttons=60; inputs=100,2026-12-12T01:45:46
+V5-P16,Page inspection,PASS,HTTP=200; title=GPX | Gudang Pembangunan Excellence; URL=https://gudangpembangunan.up.railway.app/upload-b2c; links=21; buttons=11; inputs=4,2026-12-12T01:45:49
+V5-P17,Page inspection,PASS,HTTP=200; title=GPX | Gudang Pembangunan Excellence; URL=https://gudangpembangunan.up.railway.app/inbound-finished-goods; links=23; buttons=14; inputs=2,2026-12-12T01:45:53
+V5-P18,Page inspection,PASS,HTTP=200; title=GPX | Gudang Pembangunan Excellence; URL=https://gudangpembangunan.up.railway.app/inbound-free-gift; links=23; buttons=14; inputs=2,2026-12-12T01:45:57
+V5-P19,Page inspection,PASS,HTTP=200; title=GPX | Gudang Pembangunan Excellence; URL=https://gudangpembangunan.up.railway.app/inbound-consumables; links=23; buttons=14; inputs=2,2026-12-12T01:46:01
+V5-P20,Page inspection,PASS,HTTP=200; title=GPX | Gudang Pembangunan Excellence; URL=https://gudangpembangunan.up.railway.app/dashboard-attendance; links=24; buttons=17; inputs=3,2026-12-12T01:46:05
+V5-P21,Page inspection,PASS,HTTP=200; title=GPX | Gudang Pembangunan Excellence; URL=https://gudangpembangunan.up.railway.app/dashboard-outbound; links=27; buttons=24; inputs=1,2026-12-12T01:46:10
+V5-P22,Page inspection,PASS,HTTP=200; title=GPX | Gudang Pembangunan Excellence; URL=https://gudangpembangunan.up.railway.app/dashboard-customer-complain; links=22; buttons=16; inputs=4,2026-12-12T01:46:14
+V5-P23,Page inspection,PASS,HTTP=200; title=GPX | Gudang Pembangunan Excellence; URL=https://gudangpembangunan.up.railway.app/dashboard-cancel; links=22; buttons=18; inputs=5,2026-12-12T01:46:17
+V5-P24,Page inspection,PASS,HTTP=200; title=GPX | Gudang Pembangunan Excellence; URL=https://gudangpembangunan.up.railway.app/dashboard-retur; links=22; buttons=16; inputs=4,2026-12-12T01:46:22
+V5-P25,Page inspection,PASS,HTTP=200; title=GPX | Gudang Pembangunan Excellence; URL=https://gudangpembangunan.up.railway.app/dashboard-fifo-dispatch; links=21; buttons=21; inputs=4,2026-12-12T01:46:26

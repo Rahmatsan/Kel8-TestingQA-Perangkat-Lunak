@@ -1,0 +1,17 @@
+GPX V3 - BROWSER RECON LITE
+Target: https://gudangpembangunan.up.railway.app/login
+Waktu: 2026-12-12T00:37:16
+Judul halaman: GPX | Gudang Pembangunan Excellence
+URL akhir: https://gudangpembangunan.up.railway.app/login
+Link: 0
+Tombol: 1
+Input: 2
+Form: 0
+Cookie: 0
+Event jaringan: 26
+Console errors: 1
+Uncaught page errors: 0
+Request gagal: 0
+Status hasil: {"PASS": 5, "INFO": 9}
+
+INFO bukan otomatis kerentanan. Request jaringan direkam sebagai metadata; query string dihapus untuk mengurangi risiko menyimpan token. Script tidak mengirim form/login dan tidak mengunjungi link secara otomatis.

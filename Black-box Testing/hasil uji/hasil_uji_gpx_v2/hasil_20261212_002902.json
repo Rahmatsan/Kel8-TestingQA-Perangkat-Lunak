@@ -1,0 +1,98 @@
+[
+  {
+    "test_id": "PUB-01",
+    "category": "Availability",
+    "url": "https://gudangpembangunan.up.railway.app/login",
+    "status": "PASS",
+    "detail": "HTTP 200; final URL=https://gudangpembangunan.up.railway.app/login",
+    "response_seconds": 0.446
+  },
+  {
+    "test_id": "SEC-HDR-HSTS",
+    "category": "Security Headers",
+    "url": "https://gudangpembangunan.up.railway.app/login",
+    "status": "INFO",
+    "detail": "Header Strict-Transport-Security tidak ditemukan pada respons ini",
+    "response_seconds": null
+  },
+  {
+    "test_id": "SEC-HDR-CSP",
+    "category": "Security Headers",
+    "url": "https://gudangpembangunan.up.railway.app/login",
+    "status": "INFO",
+    "detail": "Header Content-Security-Policy tidak ditemukan pada respons ini",
+    "response_seconds": null
+  },
+  {
+    "test_id": "SEC-HDR-X-Frame-Options",
+    "category": "Security Headers",
+    "url": "https://gudangpembangunan.up.railway.app/login",
+    "status": "PASS",
+    "detail": "X-Frame-Options: SAMEORIGIN",
+    "response_seconds": null
+  },
+  {
+    "test_id": "SEC-HDR-X-Content-Type-Options",
+    "category": "Security Headers",
+    "url": "https://gudangpembangunan.up.railway.app/login",
+    "status": "PASS",
+    "detail": "X-Content-Type-Options: nosniff",
+    "response_seconds": null
+  },
+  {
+    "test_id": "SEC-HDR-Referrer-Policy",
+    "category": "Security Headers",
+    "url": "https://gudangpembangunan.up.railway.app/login",
+    "status": "PASS",
+    "detail": "Referrer-Policy: same-origin",
+    "response_seconds": null
+  },
+  {
+    "test_id": "SEC-HDR-Permissions-Policy",
+    "category": "Security Headers",
+    "url": "https://gudangpembangunan.up.railway.app/login",
+    "status": "INFO",
+    "detail": "Header Permissions-Policy tidak ditemukan pada respons ini",
+    "response_seconds": null
+  },
+  {
+    "test_id": "SEC-COOKIE",
+    "category": "Cookie",
+    "url": "https://gudangpembangunan.up.railway.app/login",
+    "status": "INFO",
+    "detail": "Tidak ada Set-Cookie pada respons awal",
+    "response_seconds": null
+  },
+  {
+    "test_id": "PUB-02",
+    "category": "Public files",
+    "url": "https://gudangpembangunan.up.railway.app/robots.txt",
+    "status": "INFO",
+    "detail": "HTTP 404; content-type=text/html; charset=utf-8",
+    "response_seconds": 0.24
+  },
+  {
+    "test_id": "PUB-03",
+    "category": "Public files",
+    "url": "https://gudangpembangunan.up.railway.app/sitemap.xml",
+    "status": "INFO",
+    "detail": "HTTP 404; content-type=text/html; charset=utf-8",
+    "response_seconds": 0.236
+  },
+  {
+    "test_id": "CRAWL",
+    "category": "Page mapping",
+    "url": "https://gudangpembangunan.up.railway.app/login",
+    "status": "PASS",
+    "detail": "HTTP 200; final URL=https://gudangpembangunan.up.railway.app/login; type=text/html; charset=utf-8",
+    "response_seconds": 0.24
+  },
+  {
+    "test_id": "HTML-INFO",
+    "category": "Page elements",
+    "url": "https://gudangpembangunan.up.railway.app/login",
+    "status": "INFO",
+    "detail": "Title=GPX | Gudang Pembangunan Excellence; forms=0; input/button/select/textarea=3",
+    "response_seconds": null
+  }
+]

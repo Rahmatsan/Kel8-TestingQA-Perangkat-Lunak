@@ -1,0 +1,140 @@
+{
+  "target": "https://gudangpembangunan.up.railway.app/login",
+  "run_time": "2026-12-12T00:37:16",
+  "note": "Passive browser reconnaissance only; no form submission or login.",
+  "results": [
+    {
+      "test_id": "BROWSER-01",
+      "category": "Navigation",
+      "status": "PASS",
+      "detail": "HTTP=200; final_url=https://gudangpembangunan.up.railway.app/login; domcontentloaded_seconds=3.289"
+    },
+    {
+      "test_id": "HTTP-01",
+      "category": "HTTP",
+      "status": "INFO",
+      "detail": "Main response status=200; content_type=text/html; charset=utf-8"
+    },
+    {
+      "test_id": "SEC-HSTS",
+      "category": "Security Headers",
+      "status": "INFO",
+      "detail": "strict-transport-security: tidak ditemukan pada respons utama"
+    },
+    {
+      "test_id": "SEC-CSP",
+      "category": "Security Headers",
+      "status": "INFO",
+      "detail": "content-security-policy: tidak ditemukan pada respons utama"
+    },
+    {
+      "test_id": "SEC-X-Frame-Options",
+      "category": "Security Headers",
+      "status": "PASS",
+      "detail": "x-frame-options: SAMEORIGIN"
+    },
+    {
+      "test_id": "SEC-X-Content-Type-Options",
+      "category": "Security Headers",
+      "status": "PASS",
+      "detail": "x-content-type-options: nosniff"
+    },
+    {
+      "test_id": "SEC-Referrer-Policy",
+      "category": "Security Headers",
+      "status": "PASS",
+      "detail": "referrer-policy: same-origin"
+    },
+    {
+      "test_id": "SEC-Permissions-Policy",
+      "category": "Security Headers",
+      "status": "INFO",
+      "detail": "permissions-policy: tidak ditemukan pada respons utama"
+    },
+    {
+      "test_id": "DOM-01",
+      "category": "Rendered DOM",
+      "status": "INFO",
+      "detail": "title='GPX | Gudang Pembangunan Excellence'; links=0; buttons=1; inputs=2; forms=0; navigation_elements=0"
+    },
+    {
+      "test_id": "COOKIE-01",
+      "category": "Cookies",
+      "status": "INFO",
+      "detail": "Jumlah cookie browser context: 0"
+    },
+    {
+      "test_id": "SCREENSHOT-01",
+      "category": "Evidence",
+      "status": "PASS",
+      "detail": "Screenshot disimpan: login_20261212_003707.png"
+    },
+    {
+      "test_id": "JS-CONSOLE",
+      "category": "JavaScript",
+      "status": "INFO",
+      "detail": "Jumlah console error: 1"
+    },
+    {
+      "test_id": "JS-PAGEERROR",
+      "category": "JavaScript",
+      "status": "INFO",
+      "detail": "Jumlah uncaught page error: 0"
+    },
+    {
+      "test_id": "NET-FAILED",
+      "category": "Network",
+      "status": "INFO",
+      "detail": "Jumlah request gagal: 0"
+    }
+  ],
+  "page_info": {
+    "title": "GPX | Gudang Pembangunan Excellence",
+    "final_url": "https://gudangpembangunan.up.railway.app/login",
+    "visible_text": "LOGIN\n\nGPX\n\nGudang Pembangunan Excellence\n\nMasuk pakai username dan password.\n\nUsername\nPassword\nMasuk",
+    "links": [],
+    "buttons": [
+      {
+        "tag": "BUTTON",
+        "text": "Masuk",
+        "type": "",
+        "id": "",
+        "visible": true
+      }
+    ],
+    "inputs": [
+      {
+        "tag": "INPUT",
+        "type": "",
+        "name": "",
+        "id": "",
+        "placeholder": "contoh: harun",
+        "autocomplete": "",
+        "required": false,
+        "visible": true
+      },
+      {
+        "tag": "INPUT",
+        "type": "password",
+        "name": "",
+        "id": "",
+        "placeholder": "Masukkan password",
+        "autocomplete": "",
+        "required": false,
+        "visible": true
+      }
+    ],
+    "forms": [],
+    "nav_elements": [],
+    "cookies": []
+  },
+  "console_errors": [
+    {
+      "type": "error",
+      "text": "Failed to load resource: the server responded with a status of 401 ()"
+    }
+  ],
+  "page_errors": [],
+  "failed_requests": [],
+  "network_event_count": 26
+}

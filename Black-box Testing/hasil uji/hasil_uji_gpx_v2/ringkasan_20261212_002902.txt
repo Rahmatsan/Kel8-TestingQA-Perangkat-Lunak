@@ -1,0 +1,1 @@
+GPX PUBLIC RECON V2\nTarget: https://gudangpembangunan.up.railway.app/login\nWaktu: 2026-12-12T00:29:05\nHalaman dikunjungi: 1\nLink internal ditemukan: 0\nJumlah hasil: 12\nStatus: {"PASS": 5, "INFO": 7}\n\nCatatan: INFO bukan otomatis kerentanan. Header yang tidak ditemukan perlu ditinjau sesuai konfigurasi dan konteks aplikasi.\n

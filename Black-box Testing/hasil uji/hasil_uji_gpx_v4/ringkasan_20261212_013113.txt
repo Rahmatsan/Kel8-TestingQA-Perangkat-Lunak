@@ -1,0 +1,8 @@
+GPX V4 authenticated read-only test
+Final URL: https://gudangpembangunan.up.railway.app/dashboard
+Login heuristic: possibly logged in
+Results: 7 total; PASS=6; FAIL=0; INFO=1
+Network metadata events: 67
+Console errors: 1; page errors: 0
+
+INFO is not automatically a vulnerability. Confirm login by inspecting the actual page and app behavior. No CRUD/destructive testing run.

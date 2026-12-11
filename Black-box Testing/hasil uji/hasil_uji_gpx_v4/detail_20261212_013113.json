@@ -1,0 +1,396 @@
+{
+  "timestamp": "20261212_013113",
+  "target": "https://gudangpembangunan.up.railway.app/login",
+  "final_url": "https://gudangpembangunan.up.railway.app/dashboard",
+  "page_title": "GPX | Gudang Pembangunan Excellence",
+  "login_outcome_heuristic": "possibly_logged_in",
+  "body_text": "Memuat dashboard dan grafik…",
+  "links": [
+    {
+      "text": "GPX\nGudang Pembangunan\nExcellence",
+      "href": "https://gudangpembangunan.up.railway.app/dashboard"
+    },
+    {
+      "text": "Dashboard",
+      "href": "https://gudangpembangunan.up.railway.app/dashboard"
+    },
+    {
+      "text": "Attendance Archive",
+      "href": "https://gudangpembangunan.up.railway.app/attendance-archive"
+    },
+    {
+      "text": "Rekap Absensi",
+      "href": "https://gudangpembangunan.up.railway.app/attendance-recap"
+    },
+    {
+      "text": "Cuti Tahunan",
+      "href": "https://gudangpembangunan.up.railway.app/annual-leave"
+    },
+    {
+      "text": "Cek Lembur Karyawan",
+      "href": "https://gudangpembangunan.up.railway.app/overtime-check"
+    },
+    {
+      "text": "Approval Lembur",
+      "href": "https://gudangpembangunan.up.railway.app/overtime-approval"
+    },
+    {
+      "text": "Download Materi Pelatihan",
+      "href": "https://gudangpembangunan.up.railway.app/training/materials"
+    },
+    {
+      "text": "Quiz",
+      "href": "https://gudangpembangunan.up.railway.app/training/quiz"
+    },
+    {
+      "text": "Input Ticket",
+      "href": "https://gudangpembangunan.up.railway.app/ticket/input"
+    },
+    {
+      "text": "Rekap Ticket",
+      "href": "https://gudangpembangunan.up.railway.app/ticket/recap"
+    },
+    {
+      "text": "Rekap Output",
+      "href": "https://gudangpembangunan.up.railway.app/rekap-output"
+    },
+    {
+      "text": "Top 10",
+      "href": "https://gudangpembangunan.up.railway.app/top-ranking"
+    },
+    {
+      "text": "Absensi Packer",
+      "href": "https://gudangpembangunan.up.railway.app/packer-attendance?team=Team%20A"
+    },
+    {
+      "text": "Absensi Picker",
+      "href": "https://gudangpembangunan.up.railway.app/picker-attendance?team=Team%20A"
+    },
+    {
+      "text": "Izin / Sakit / Cuti",
+      "href": "https://gudangpembangunan.up.railway.app/izin?team=Team%20A"
+    },
+    {
+      "text": "Upload B2C",
+      "href": "https://gudangpembangunan.up.railway.app/upload-b2c"
+    },
+    {
+      "text": "Inbound Finished Goods",
+      "href": "https://gudangpembangunan.up.railway.app/inbound-finished-goods"
+    },
+    {
+      "text": "Inbound Free Gift",
+      "href": "https://gudangpembangunan.up.railway.app/inbound-free-gift"
+    },
+    {
+      "text": "Inbound Consumables",
+      "href": "https://gudangpembangunan.up.railway.app/inbound-consumables"
+    },
+    {
+      "text": "♟\n\nAttendance Terakhir\n\n—\n\nKlik Muat KPI untuk data absensi\n\n↗",
+      "href": "https://gudangpembangunan.up.railway.app/dashboard-attendance"
+    },
+    {
+      "text": "⬡\n\nOutput Outbound\n\n—\n\nRekap minggu terbaru\n\n↗",
+      "href": "https://gudangpembangunan.up.railway.app/dashboard-outbound"
+    },
+    {
+      "text": "◇\n\nTicket Pending\n\n—\n\nMenunggu persetujuan\n\n↗",
+      "href": "https://gudangpembangunan.up.railway.app/ticket/recap"
+    },
+    {
+      "text": "◷\n\nOvertime\n\n↗\n\nInput & rekap lembur\n\n↗",
+      "href": "https://gudangpembangunan.up.railway.app/overtime-check"
+    },
+    {
+      "text": "▦\n\nCuti Tahunan\n\n↗\n\nLihat saldo dan rekap\n\n↗",
+      "href": "https://gudangpembangunan.up.railway.app/annual-leave"
+    },
+    {
+      "text": "♟\n\nDashboard Absensi\n\nBuka modul ↗",
+      "href": "https://gudangpembangunan.up.railway.app/dashboard-attendance"
+    },
+    {
+      "text": "▥\n\nDashboard Outbound\n\nBuka modul ↗",
+      "href": "https://gudangpembangunan.up.railway.app/dashboard-outbound"
+    },
+    {
+      "text": "▣\n\nDashboard Customer Complain\n\nBuka modul ↗",
+      "href": "https://gudangpembangunan.up.railway.app/dashboard-customer-complain"
+    },
+    {
+      "text": "▣\n\nDashboard Cancel\n\nBuka modul ↗",
+      "href": "https://gudangpembangunan.up.railway.app/dashboard-cancel"
+    },
+    {
+      "text": "▣\n\nDashboard Retur\n\nBuka modul ↗",
+      "href": "https://gudangpembangunan.up.railway.app/dashboard-retur"
+    },
+    {
+      "text": "▣\n\nDashboard FIFO Lead Time Dispatch\n\nBuka modul ↗",
+      "href": "https://gudangpembangunan.up.railway.app/dashboard-fifo-dispatch"
+    },
+    {
+      "text": "▤\n\nDaily Sales Order B2C\n\nBuka modul ↗",
+      "href": "https://gudangpembangunan.up.railway.app/b2c-sales-order"
+    },
+    {
+      "text": "◫\n\nAttendance Archive\n\nBuka modul ↗",
+      "href": "https://gudangpembangunan.up.railway.app/attendance-archive"
+    },
+    {
+      "text": "▣\n\nRekap Absensi\n\nBuka modul ↗",
+      "href": "https://gudangpembangunan.up.railway.app/attendance-recap"
+    },
+    {
+      "text": "▦\n\nCuti Tahunan\n\nBuka modul ↗",
+      "href": "https://gudangpembangunan.up.railway.app/annual-leave"
+    },
+    {
+      "text": "◷\n\nCek Lembur Karyawan\n\nBuka modul ↗",
+      "href": "https://gudangpembangunan.up.railway.app/overtime-check"
+    },
+    {
+      "text": "▣\n\nApproval Lembur\n\nBuka modul ↗",
+      "href": "https://gudangpembangunan.up.railway.app/overtime-approval"
+    },
+    {
+      "text": "Dashboard lengkap →",
+      "href": "https://gudangpembangunan.up.railway.app/dashboard-outbound"
+    },
+    {
+      "text": "Lihat Ranking →",
+      "href": "https://gudangpembangunan.up.railway.app/top-ranking"
+    },
+    {
+      "text": "Attendance Terakhir\n\n—",
+      "href": "https://gudangpembangunan.up.railway.app/dashboard-attendance"
+    },
+    {
+      "text": "Output Outbound\n\n—",
+      "href": "https://gudangpembangunan.up.railway.app/dashboard-outbound"
+    },
+    {
+      "text": "Ticket Pending\n\n—",
+      "href": "https://gudangpembangunan.up.railway.app/ticket/recap"
+    },
+    {
+      "text": "Overtime\n\n↗",
+      "href": "https://gudangpembangunan.up.railway.app/overtime-check"
+    },
+    {
+      "text": "Cuti Tahunan\n\n↗",
+      "href": "https://gudangpembangunan.up.railway.app/annual-leave"
+    }
+  ],
+  "buttons": [
+    {
+      "text": "Tutup menu navigasi",
+      "disabled": false
+    },
+    {
+      "text": "HRGA\n5",
+      "disabled": false
+    },
+    {
+      "text": "Training\n2",
+      "disabled": false
+    },
+    {
+      "text": "Tiket\n2",
+      "disabled": false
+    },
+    {
+      "text": "Outbound\n6",
+      "disabled": false
+    },
+    {
+      "text": "Inventory Control\n3",
+      "disabled": false
+    },
+    {
+      "text": "Sembunyikan menu navigasi",
+      "disabled": false
+    },
+    {
+      "text": "R\nRahmat\nPIC",
+      "disabled": false
+    },
+    {
+      "text": "⛶ Mode Fokus",
+      "disabled": false
+    },
+    {
+      "text": "Sembunyikan ▴",
+      "disabled": false
+    },
+    {
+      "text": "▦ Dashboard",
+      "disabled": false
+    },
+    {
+      "text": "Absensi",
+      "disabled": false
+    },
+    {
+      "text": "Outbound",
+      "disabled": false
+    },
+    {
+      "text": "Customer Complain",
+      "disabled": false
+    },
+    {
+      "text": "Cancel",
+      "disabled": false
+    },
+    {
+      "text": "Retur",
+      "disabled": false
+    },
+    {
+      "text": "FIFO Dispatch",
+      "disabled": false
+    },
+    {
+      "text": "Sales Order B2C",
+      "disabled": false
+    },
+    {
+      "text": "Memuat…",
+      "disabled": true
+    },
+    {
+      "text": "PEOPLE\n↗\nAbsensi GP1\n\n…\n\nAttendance rate\n\nMemuat data…\n\nMengambil laporan sumber…",
+      "disabled": false
+    },
+    {
+      "text": "OPERATIONS\n↗\nOutbound\n\n…\n\nOrder diproses\n\nMemuat data…\n\nMengambil laporan sumber…",
+      "disabled": false
+    },
+    {
+      "text": "QUALITY\n↗\nCustomer Complain\n\n…\n\nJumlah komplain\n\nMemuat data…\n\nMengambil laporan sumber…",
+      "disabled": false
+    },
+    {
+      "text": "QUALITY\n↗\nCancel SO\n\n…\n\nSales order dibatalkan\n\nMemuat data…\n\nMengambil laporan sumber…",
+      "disabled": false
+    },
+    {
+      "text": "OPERATIONS\n↗\nRetur Done\n\n…\n\nRetur selesai diproses\n\nMemuat data…\n\nMengambil laporan sumber…",
+      "disabled": false
+    },
+    {
+      "text": "SERVICE LEVEL\n↗\nFIFO Dispatch\n\n…\n\nOrder sudah dispatched\n\nMemuat data…\n\nMengambil laporan sumber…",
+      "disabled": false
+    },
+    {
+      "text": "ORDER FLOW\n↗\nSales Order B2C\n\n…\n\nSO received · 14 hari berdata\n\nMemuat data…\n\nMengambil laporan sumber…",
+      "disabled": false
+    },
+    {
+      "text": "7 titik",
+      "disabled": false
+    },
+    {
+      "text": "14 titik",
+      "disabled": false
+    },
+    {
+      "text": "30 titik",
+      "disabled": false
+    },
+    {
+      "text": "Customer Complain\nJumlah komplain\n…\n↗",
+      "disabled": false
+    },
+    {
+      "text": "Cancel SO\nSales order dibatalkan\n…\n↗",
+      "disabled": false
+    },
+    {
+      "text": "Retur Done\nRetur selesai diproses\n…\n↗",
+      "disabled": false
+    },
+    {
+      "text": "Absensi GP1",
+      "disabled": false
+    },
+    {
+      "text": "Outbound",
+      "disabled": false
+    },
+    {
+      "text": "Customer Complain",
+      "disabled": false
+    },
+    {
+      "text": "Cancel SO",
+      "disabled": false
+    },
+    {
+      "text": "Retur Done",
+      "disabled": false
+    },
+    {
+      "text": "FIFO Dispatch",
+      "disabled": false
+    },
+    {
+      "text": "Sales Order B2C",
+      "disabled": false
+    },
+    {
+      "text": "↻ Muat KPI Absensi, Training & Stok",
+      "disabled": false
+    },
+    {
+      "text": "Analitik Outbound Lengkap\nChart, performa shift, ranking picker/packer dan filter periode yang sudah tersedia\nTampilkan ↓",
+      "disabled": false
+    }
+  ],
+  "inputs": [
+    {
+      "tag": "INPUT",
+      "type": "search",
+      "name": "",
+      "id": "gpx-navigation-search",
+      "placeholder": "Cari menu…",
+      "visible": true
+    },
+    {
+      "tag": "SELECT",
+      "type": "select-one",
+      "name": "",
+      "id": "",
+      "placeholder": "",
+      "visible": false
+    },
+    {
+      "tag": "INPUT",
+      "type": "search",
+      "name": "",
+      "id": "",
+      "placeholder": "Cari indikator…",
+      "visible": true
+    },
+    {
+      "tag": "SELECT",
+      "type": "select-one",
+      "name": "",
+      "id": "",
+      "placeholder": "",
+      "visible": true
+    }
+  ],
+  "screenshot": "hasil_uji_gpx_v4\\halaman_setelah_login_20261212_013113.png",
+  "network_event_count": 67,
+  "console_errors": [
+    {
+      "type": "error",
+      "text": "Failed to load resource: the server responded with a status of 401 ()"
+    }
+  ],
+  "page_errors": [],
+  "note": "Network log records URL/status metadata only, not credentials or request payloads."
+}
