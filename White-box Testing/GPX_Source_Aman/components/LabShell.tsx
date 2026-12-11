@@ -2,7 +2,7 @@
 import {useEffect,useState,type ReactNode} from "react";
 import Link from "next/link";
 import {getRole,setRole} from "../lib/lab/browser-store";
-const nav=[["/dashboard","Dashboard"],["/training/quiz","Quiz"],["/training/assessment","Assessment"],["/training/quiz/manage","Kelola Soal"],["/attendance-input","Absensi"],["/consumables","Stok"],["/overtime-check","Lembur"],["/top-ranking","Ranking"],["/support/asset","Aset"]];
+const nav=[["/dashboard","Dashboard"],["/training/quiz","Quiz"],["/training/assessment","Assessment"],["/training/quiz/manage","Kelola Soal"],["/attendance-input","Absensi"],["/consumables","Stok"],["/overtime-check","Lembur"],["/top-ranking","Ranking"],["/support/asset","Aset"],["/annual-leave","Cuti"],["/candidate-manpower-recap-beta","Kandidat"],["/daily-worker","Daily Worker"],["/stock-keeper/inventory-report","Bin"],["/support/counting","Cycle Count"],["/security-control","Security"],["/ticket/recap","Ticket"],["/rekap-output","Output"],["/overtime-approval","Approval"]];
 export default function LabShell({children}:{children:ReactNode}){
  const [role,setActiveRole]=useState("viewer");
  useEffect(()=>setActiveRole(getRole()),[]);
