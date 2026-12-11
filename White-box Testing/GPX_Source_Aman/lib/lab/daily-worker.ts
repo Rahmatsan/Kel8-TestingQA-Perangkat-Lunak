@@ -6,7 +6,9 @@ function minutes(time:string):number {
 }
 export function workerShiftSummary(shift:WorkerShift){
  if(!/^SIM-[A-Z0-9-]{2,24}$/.test(shift.code))throw Error("Gunakan kode dummy SIM-XXX.");
- if(!/^\d{4}-\d{2}-\d{2}$/.test(shift.date)||Number.isNaN(Date.parse(shift.date+"T00:00:00Z")))throw Error("Tanggal tidak valid.");
+ const dateFormat=/^\d{4}-\d{2}-\d{2}$/.test(shift.date);
+ const parsed=Date.parse(shift.date+"T00:00:00Z");
+ if(!dateFormat||!Number.isFinite(parsed)||new Date(parsed).toISOString().slice(0,10)!==shift.date)throw Error("Tanggal kalender tidak valid.");
  let elapsed=minutes(shift.end)-minutes(shift.start);
  if(elapsed<0)elapsed+=1440; // shift lintas tengah malam
  if(elapsed===0)throw Error("Waktu kerja tidak boleh nol.");
