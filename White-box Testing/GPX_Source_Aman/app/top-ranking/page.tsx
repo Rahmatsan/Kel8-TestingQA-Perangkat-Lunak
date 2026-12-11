@@ -1,8 +1,12 @@
-// SKELETON / DEMO, bukan kode halaman produksi GPX.
-// Hanya nama rute; tidak ada database, API internal, atau data pribadi.
-export default function EmptyPage() {
-  return <main>
-    <h1>Top Ranking (Demo)</h1>
-    <p>Struktur halaman contoh untuk White-Box Testing. Tidak terhubung ke data produksi.</p>
-  </main>;
+"use client";
+import {useMemo,useState} from "react";
+import {packerAllAverage,eligibleMonthlyPackers,packerMonthlyWindow} from "../../lib/top-ranking/rules";
+type Worker={id:string;totalOrder:number;totalItem:number;totalGabungan:number};
+const INITIAL:Worker[]=[{id:"SIM-P01",totalOrder:100,totalItem:200,totalGabungan:300},{id:"SIM-P02",totalOrder:250,totalItem:300,totalGabungan:550},{id:"SIM-P03",totalOrder:80,totalItem:100,totalGabungan:180}];
+export default function RankingDemo(){
+ const [rows,setRows]=useState<Worker[]>(INITIAL),[month,setMonth]=useState("2026-12"),[order,setOrder]=useState(0),[item,setItem]=useState(0),[person,setPerson]=useState("SIM-P04");
+ const avg=useMemo(()=>packerAllAverage(rows),[rows]), eligible=useMemo(()=>eligibleMonthlyPackers(rows,avg),[rows,avg]);
+ let windowLabel="";try{const w=packerMonthlyWindow(month);windowLabel=w.start+" s.d. "+w.endInclusive;}catch{windowLabel="Periode tidak valid";}
+ function add(event:React.FormEvent<HTMLFormElement>){event.preventDefault();const id=person.trim().toUpperCase();if(!/^SIM-[A-Z0-9-]{2,24}$/.test(id)||rows.some(x=>x.id===id)||!Number.isFinite(order)||!Number.isFinite(item)||order<0||item<0)return;setRows([...rows,{id,totalOrder:order,totalItem:item,totalGabungan:order+item}]);}
+ return <main className="lab"><div className="top"><p>TOP RANKING • WHITE-BOX LAB</p><h1>Simulasi All Average</h1><small>Fungsi asli terpilih, tetapi input, nama dan angka 100% dummy.</small></div><section className="stats"><div><b>{avg}</b><span>All Average</span></div><div><b>{eligible.length}</b><span>Di atas rata-rata</span></div><div><b>{rows.length}</b><span>Peserta dummy</span></div></section><section className="panel"><label>Periode laporan (21–20)<input type="month" value={month} onChange={e=>setMonth(e.target.value)}/></label><p>Rentang: {windowLabel}</p><form onSubmit={add} className="filters"><label>Kode peserta<input value={person} onChange={e=>setPerson(e.target.value)}/></label><label>Order<input type="number" value={order} onChange={e=>setOrder(Number(e.target.value))}/></label><label>Item<input type="number" value={item} onChange={e=>setItem(Number(e.target.value))}/></label><button type="submit">Tambah Dummy</button></form></section><section className="panel"><div className="table-scroll"><table><thead><tr><th>Packer</th><th>Order</th><th>Item</th><th>Total</th><th>Eligible</th></tr></thead><tbody>{rows.slice().sort((a,b)=>b.totalGabungan-a.totalGabungan).map(r=><tr key={r.id}><td>{r.id}</td><td>{r.totalOrder}</td><td>{r.totalItem}</td><td>{r.totalGabungan}</td><td>{r.totalGabungan>avg?"Ya":"Tidak"}</td></tr>)}</tbody></table></div><p className="hint">Kondisi boundary penting: total yang persis sama dengan rata-rata tidak masuk eligible.</p></section></main>;
 }
