@@ -1,35 +1,56 @@
-# Source GPX untuk White-Box Testing (Kelompok 8)
+# GPX White-Box Lab | Kelompok 8
 
-**Paket demonstrasi tanpa data produksi.** Bahan ini disusun dari pemeriksaan struktur proyek GPX dengan pemisahan yang tegas antara kode logika yang nyata dan halaman/API yang hanya ilustratif. Ditambahkan ke repository tugas kelompok untuk analisis source, CFG, basis path, dan unit test.
+**Status:** Lab akademik yang dapat dijalankan secara lokal menggunakan **data sintetis**, tidak terhubung ke sistem/database GPX produksi. Paket ini merupakan campuran **6 cuplikan fungsi asli terpilih** dan implementasi **demonstrasi independen**. Jangan menyamakan perilaku demo dengan seluruh versi produksi.
 
-## Isi paket
+## Fitur localhost yang punya implementasi
 
-- **6 modul fungsi TypeScript terpilih dari implementasi GPX:** `lib/manpower-tenure.ts`, `lib/overtime-hours.ts`, `lib/top-ranking/rules.ts`, `lib/inventory-asset-return.ts`, `lib/manpower-finger.ts`, dan `lib/analytics-format.ts`.
-- **43 halaman skeleton Next.js** di `app/` untuk menunjukkan nama/struktur rute; bukan implementasi fungsional produksi.
-- **16 API route stub** di `app/api/`, termasuk Login yang sengaja dinonaktifkan. Tidak ada koneksi Supabase/Railway/data sungguhan.
-- **15 skenario unit test dummy** di `tests/gpx-logic.test.mjs` dan [panduan White-Box](docs/WHITE_BOX_METODOLOGI.md).
+| Menu | Rute contoh | Apa yang bisa dicoba |
+|---|---|---|
+| Login dummy | `/login` | Simulasi validasi input, pilihan role; sandi latihan `DEMO123` bukan autentikasi aman |
+| Dashboard | `/dashboard` | Rekap data dummy dan navigasi |
+| Quiz | `/training/quiz` | Jawab soal contoh, nilai lulus dan validasi |
+| Assessment | `/training/assessment` | Filter, riwayat, perhitungan PASS/FAIL dummy |
+| Quiz Manage | `/training/quiz/manage` | Buat/hapus soal dummy, validasi soal dan passing score |
+| Training Dashboard | `/training/dashboard` | Ringkasan nilai dummy |
+| Materials | `/training/materials` | Pencarian materi statis sintetis |
+| Attendance | `/attendance-input` dan `/attendance-recap` | Clock In/Out, validasi tanggal, rekap |
+| Consumables | `/consumables`, `/consumables/stock/all`, `/consumables/daily-report` | Transaksi stok dengan larangan minus, laporan |
+| Overtime | `/overtime-check` | Validasi interval dan hitung lembur dari cuplikan fungsi asli |
+| Ranking | `/top-ranking` | Rata-rata global, eligible, periode 21–20 |
+| Asset | `/support/asset` | Cari pengembalian aset dummy berdasar SKU/kode/serial |
+| Manpower | `/manpower-recap-beta` | Kalkulator masa kerja kalender |
+| Security Control | `/security-control` | Validasi alur keluar dan masuk dengan **ID dummy**, tanpa kamera |
+| Ticket | `/ticket/input` dan `/ticket/recap` | Transisi OPEN → IN_PROGRESS → CLOSED |
 
-## Menjalankan pengujian
+**Batasan:** Sejumlah rute lain masih **skeleton/placeholder** dan API di `app/api/` masih stub `501`. Demo bukan salinan menyeluruh dari antarmuka, middleware, aturan bisnis, ataupun backend GPX asli. Simulasi role berjalan di browser, **bukan sistem otorisasi sungguhan**.
 
-Install Node.js 22 atau lebih baru, masuk folder paket, lalu:
+## Struktur kode yang diuji
 
-```bash
-npm test
-```
+- `lib/manpower-tenure.ts`, `lib/overtime-hours.ts`, `lib/top-ranking/rules.ts`, `lib/inventory-asset-return.ts`, `lib/manpower-finger.ts`, `lib/analytics-format.ts`: **6 cuplikan kode terpilih dari GPX asli** untuk analisis unit.
+- `lib/lab/domain.ts`, `lib/lab/security.ts`, `lib/lab/ticket.ts`: logika **buatan untuk demonstrasi**, menggunakan data sintetis.
+- `lib/lab/browser-store.ts`: penyimpanan lokal browser untuk mendukung uji UI. Tidak berkomunikasi ke Supabase.
+- `tests/*.test.mjs`: **70 test case unit otomatis yang disiapkan**: 15 untuk cuplikan asli dan 55 untuk domain demo. Status aktual PASS/FAIL harus dibaca dari hasil `npm test` atau CI run.
 
-Untuk melihat UI ilustratif di localhost (memerlukan install dependency):
+## Cara menjalankan
+
+Gunakan Node.js **22+**; dari direktori `White-box Testing/GPX_Source_Aman`:
 
 ```bash
 npm install
+npm test
+npm run test:coverage
+npm run typecheck
+npm run build
 npm run dev
 ```
 
-Buka http://localhost:3000. Login tidak aktif. **Jangan deploy paket ini sebagai GPX produksi.**
+Buka `http://localhost:3000`. Data quiz, absensi, stok, security, dan ticket tersimpan di `localStorage` browser. Gunakan tombol reset Dashboard atau hapus data situs untuk mengulang dari nol. **Tidak ada database, file .env, secret, akun, atau data pegawai asli.**
 
-## Batas keamanan dan klaim akademik
+## Dokumen dan bukti
 
-Paket ini tidak berisi .env, kunci Supabase, koneksi database, data pegawai, data absensi, identitas asli, maupun transaksi produksi. Kode `lib/` adalah cuplikan logika terpilih; `app/` hanyalah demonstrasi yang ditulis ulang. Informasi URL dan commit repository privat sengaja tidak disertakan pada paket publik.
+- [Matriks traceability White-Box](docs/MATRIKS_WHITE_BOX_KODE_DAN_TEST.md): fungsi, cabang dan tes yang menutup jalur.
+- [Metodologi CFG](docs/WHITE_BOX_METODOLOGI.md).
+- [Panduan GitHub Actions dan cara menjalankan](docs/CI_DAN_PENGUJIAN.md).
+- [Dokumen asal dan sanitasi](docs/SUMBER_DAN_SANITASI.md).
 
-Hasil 15 unit test hanya berlaku pada fungsi terpilih dan **tidak berarti 105 skenario E2E, otorisasi Login, ataupun seluruh GPX sudah PASS**. Untuk analisis mutu sistem menyeluruh, gunakan repository produksi di lingkungan yang diizinkan.
-
-Lihat [struktur modul](docs/STRUKTUR_GPX_ASLI.md), [asal dan sanitasi](docs/SUMBER_DAN_SANITASI.md), serta [metodologi](docs/WHITE_BOX_METODOLOGI.md).
+**Bukan hasil E2E atau sertifikasi ISO:** Kelulusan test di lab tidak mengubah status 105 E2E atau 12 Black Box terhadap GPX produksi yang memerlukan uji berizin dan evidence asli. Kode model internal yang tersisa tetap memerlukan kewenangan untuk dipublikasikan.

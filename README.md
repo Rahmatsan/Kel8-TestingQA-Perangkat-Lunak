@@ -26,7 +26,7 @@ Empat fokus tambahan yang diminta: **Black Box, Dokumentasi, Timeline, White Box
 |---|---|
 | Inventaris awal dan Test Plan | Disiapkan |
 | Test Scenario, Case dan Decision Table | Disiapkan |
-| Rancangan use case, alur dan white-box | Disiapkan, belum diuji kode |
+| Rancangan use case, alur dan white-box | Tersedia source terpilih dan lab dummy; cek hasil CI untuk eksekusi |
 | Automation | Contoh smoke test tersedia, belum dieksekusi |
 | Bukti screenshot Login publik | 2 tangkapan layar tersedia (desktop dan mobile) |
 | Pengujian E2E internal | NOT RUN (perlu akun/izin) |
@@ -42,6 +42,12 @@ Terdapat **105 test case kandidat**. Jumlah tersebut bukan persyaratan minimum d
 - [Audit dokumen & tindak lanjut](QA%20Execution/02_Audit_Dokumen_dan_Tindak_Lanjut.md): pengecekan konsistensi README, CSV, dua laporan Word terbaru, dan evidence.
 
 **Sumber status saat ini:** CSV [105 kandidat E2E](Hasil-Dokumentasi%20testing/lampiran/03_Test_Cases.csv) dan [12 kasus Black Box](Black-box%20Testing/01_Matriks_Black_Box.csv) masih `NOT RUN`. Dua laporan Word bertanggal 12 Desember telah ada di folder Black-box Testing, tetapi belum direkonsiliasi isinya dengan hasil CSV; jangan menyatakan tes lulus hanya berdasarkan nama file.
+
+## White-Box Lab: pengujian fungsi dan simulasi
+
+Paket [GPX Source Aman](White-box%20Testing/GPX_Source_Aman/README.md) sekarang punya latihan interaktif untuk Quiz, Assessment, absensi, stok, lembur, ranking, aset, masa kerja, Security Control, dan Ticket. Enam modul fungsi asli terpilih dipisahkan dari logika demonstrasi yang ditulis ulang. Tersedia **70 test case unit otomatis yang dirancang**, [matriks jalur kode](White-box%20Testing/GPX_Source_Aman/docs/MATRIKS_WHITE_BOX_KODE_DAN_TEST.md), serta [workflow CI](.github/workflows/whitebox-lab.yml).
+
+**Batas:** Hasil unit test di lab tidak menggantikan pengujian E2E GPX produksi. Status Black Box dan E2E dalam matriks tetap bergantung pada hasil dan evidence aktual.
 
 ## Dokumentasi visual: halaman Login publik
 

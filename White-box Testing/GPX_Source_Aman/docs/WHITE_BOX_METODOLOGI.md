@@ -26,3 +26,9 @@ Cabang eksplisit utama: satu keputusan validasi, sehingga pendekatan basis path 
 | localizedMetric/barPercent/previousMetric | Parsing, batas dan previous | WB-14..15 |
 
 Jalankan `npm test` pada Node.js 22+ lalu simpan hasil run dengan waktu, OS, versi, dan source revision. Jangan menyimpulkan mutu seluruh GPX hanya dari paket cuplikan ini.
+
+## Implementasi baru yang dapat dianalisis (12 Desember 2026)
+
+Selain contoh `packerMonthlyWindow`, sekarang tersedia [fungsi recordClock dan gradeQuiz](../lib/lab/domain.ts), [fungsi state Security Control](../lib/lab/security.ts), serta [state transition Ticket](../lib/lab/ticket.ts). Lihat [matriks traceability dan CFG](MATRIKS_WHITE_BOX_KODE_DAN_TEST.md) untuk test ID dan batas klaim. Test tambahan memakai data sintetis dan tidak berhubungan dengan akun/DB produksi.
+
+Jumlah kasus dalam source menjadi **70** (15 cuplikan asli + 55 fungsi demonstrasi). Jumlah PASS dan coverage baru boleh dicatat setelah `npm test` dan `npm run test:coverage` betul-betul dieksekusi.

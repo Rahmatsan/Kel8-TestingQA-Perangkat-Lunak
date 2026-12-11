@@ -1,19 +1,26 @@
 # White-box Testing GPX: Metodologi dan Status
 
-**Dokumentasi:** Pengujian E2E GPX · Kelompok 8 · Revisi 26 November 2026
+**Kelompok 8 · Teknik Informatika Universitas Pamulang**  
+**Pembaruan:** 12 Desember 2026
 
-White-box mengharuskan penguji membaca kode yang sesuai dengan versi aplikasi yang diuji. Screenshot UI dan flowchart pengguna tidak cukup untuk menghitung Cyclomatic Complexity atau branch coverage.
+White-Box Testing menganalisis alur kontrol dari source code, bukan dari screenshot halaman. Angka Cyclomatic Complexity, branch coverage dan basis path hanya dapat diklaim jika fungsi, versi, node/edge, serta cara ukur dapat ditelusuri.
 
-Tahapan yang direncanakan:
-1. Dapatkan akses kode sumber GPX untuk versi/deployment yang spesifik, beserta izin audit.
-2. Pilih unit seperti handler login, middleware role, validasi form, atau operasi stok dummy.
-3. Gambar control-flow graph berdasarkan kode nyata.
-4. Hitung `V(G) = E - N + 2` dan cek terhadap `P + 1` untuk struktur yang cocok.
-5. Rancang jalur independen, test data, expected result, actual result, dan evidence.
-6. Nyatakan bagian yang tidak dapat diuji tanpa mengarang persentase coverage.
+## Dua sumber kajian yang harus dibedakan
 
-**Status:** Belum diaudit. Tidak ada angka node, edge, path atau hasil white-box yang dapat dibenarkan saat ini. [Flowchart konseptual](../Hasil-Dokumentasi%20testing/02_WhiteBox_Flow_Analysis.md) disiapkan terpisah.
+1. **6 cuplikan kode GPX asli terpilih** pada [lab White-Box](GPX_Source_Aman/README.md): masa kerja, lembur, ranking, pencarian aset, Finger ID dan metrik analitik. Analisis atas kode ini hanya mewakili fungsi yang disalin, bukan sistem penuh.
+2. **Logika demonstrasi yang ditulis ulang**, seperti [quiz/attendance/stock](GPX_Source_Aman/lib/lab/domain.ts), [Security Control](GPX_Source_Aman/lib/lab/security.ts) dan [Ticket](GPX_Source_Aman/lib/lab/ticket.ts). Hasil pengujiannya hanya berlaku untuk **demo lokal**, bukan bukti implementasi produksi.
 
-## Source GPX demonstrasi untuk White-Box
+## Perangkat pengujian
 
-Folder [GPX_Source_Aman](GPX_Source_Aman/README.md) berisi 6 cuplikan fungsi asli terpilih, struktur halaman/API yang dikosongkan, serta 15 unit test offline dengan data dummy. **Halaman dan API hanya skeleton**, bukan source lengkap GPX produksi. Materi ini tidak mengandung data absensi atau konfigurasi layanan.
+- [Matriks fungsi → jalur uji → test ID](GPX_Source_Aman/docs/MATRIKS_WHITE_BOX_KODE_DAN_TEST.md).
+- [Diagram CFG dan metodologi](GPX_Source_Aman/docs/WHITE_BOX_METODOLOGI.md).
+- [70 unit test otomatis yang disiapkan](GPX_Source_Aman/tests/) dalam beberapa file, dengan data dummy.
+- [GitHub Actions QA White-Box Lab](../.github/workflows/whitebox-lab.yml) untuk eksekusi tes, TypeScript check, dan build.
+
+**Status:** Source dan rancangan tes tersedia. **Hasil PASS/FAIL, coverage, serta hasil build harus diverifikasi dari eksekusi nyata**, bukan diasumsikan. Pengujian unit lokal tidak mengonfirmasi kualitas seluruh GPX produksi.
+
+## Tahap berikutnya untuk laporan akhir
+
+Jalankan `npm test` dan `npm run test:coverage`, simpan hasil run (SHA, waktu, lingkungan, PASS/FAIL, kode yang diukur), jelaskan perhitungan kompleksitas fungsi terpilih, kemudian kaitkan evidence dengan [Test Report](../Hasil-Dokumentasi%20testing/05_Test_Report.md). Revisi test case jika implementasi fungsi berubah.
+
+[Flowchart konseptual sebelumnya](01_Contoh_CFG_dan_Basis_Path.md) tetap merupakan ilustrasi, **bukan pengganti CFG yang berasal dari kode asli**.
