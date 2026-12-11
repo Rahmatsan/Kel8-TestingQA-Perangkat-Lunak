@@ -7,7 +7,9 @@ export function validateOvertimeRequest(row:OvertimeRequest):string[]{
  if(!Number.isFinite(row.requested)||row.requested<=0||row.requested>24)errors.push("Jam pengajuan harus 0–24.");
  if(row.verified!==null&&(!Number.isFinite(row.verified)||row.verified<0||row.verified>24))errors.push("Jam finger tidak valid.");
  if(row.status!=="PENDING")errors.push("Pengajuan baru harus PENDING.");
- if(!/^d{4}-d{2}-d{2}$/.test(row.date))errors.push("Format tanggal invalid.");
+ const datePattern=/^\d{4}-\d{2}-\d{2}$/.test(row.date);
+ const value=Date.parse(row.date+"T00:00:00Z");
+ if(!datePattern||!Number.isFinite(value)||new Date(value).toISOString().slice(0,10)!==row.date)errors.push("Tanggal kalender tidak valid.");
  return errors;
 }
 export function addOvertime(rows:OvertimeRequest[],item:OvertimeRequest):OvertimeRequest[]{
