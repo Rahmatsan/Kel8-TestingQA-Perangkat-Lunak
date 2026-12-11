@@ -17,7 +17,7 @@
 | `lib/lab/security.ts` | Demo | ID/alasan/waktu invalid, keluar ganda, masuk, rekap | SEC-01–08 |
 | `lib/lab/ticket.ts` | Demo | judul, ID duplikat, transisi status valid/invalid | TICKET-01–09 |
 
-Jumlah test dalam source: **15 + 26 + 12 + 8 + 9 = 70 kasus otomatis**. Jumlah tes bukan coverage persentase, dan belum menjelaskan apakah semua cabang setiap fungsi tercakup.
+Jumlah test dalam source: **200 kasus otomatis**. Jumlah tes bukan coverage persentase, dan belum menjelaskan apakah semua cabang setiap fungsi tercakup.
 
 ## Analisis contoh dari kode nyata demo: recordClock
 
@@ -50,3 +50,19 @@ Commit SHA, nama fungsi, input dummy, expected dan actual result, test ID, statu
 ## Batas integritas akademik
 
 Tidak boleh menyebut API dummy sebagai API GPX asli. `PASS` dalam White-Box Lab bukan `PASS` untuk [Black Box GPX](../../../Black-box%20Testing/01_Matriks_Black_Box.csv). Untuk evaluasi aplikasi produksi dibutuhkan otorisasi, akun uji, dan bukti run di versi target.
+
+## Perluasan traceability modul White-Box (12 Desember 2026)
+
+| Fungsi | Target cabang | Test ID | Sifat source |
+|---|---|---|---|
+| `lib/lab/inventory.ts`: transferBin | SKU cocok/berbeda, saldo cukup, kapasitas penuh, input nol/pecahan | INV-01..16, INV-B01..08 | Demo |
+| `lib/lab/inventory.ts`: createCount | Sistem vs fisik, selisih plus/minus/nol, negatif invalid | INV-11..16 | Demo |
+| `lib/lab/inspection.ts` | Area invalid, follow-up perlu note, ID duplikat | INS-01..10 | Demo |
+| `lib/lab/leave.ts` | Tanggal valid/terbalik, bentrok, saldo dan keputusan final | HR-01..10, LEAVE-B01..10 | Demo |
+| `lib/lab/candidates.ts` | Validasi alias, role, status terminal | HR-11..18, CAND-B01..10 | Demo |
+| `lib/lab/daily-worker.ts` | Shift lintas hari, istirahat, tanggal invalid | HR-19..22, SHIFT-B01..10, REG-05 | Demo |
+| `lib/lab/orders.ts` | Order duplicate, qty, stage CREATED/PACKED/DISPATCHED, SLA | OPS-01..15, ORDER-B01..10 | Demo |
+| `lib/lab/overtime-approval.ts` | Finger belum ada, jam kurang, approve/reject, tanggal invalid | OT-01..14, REG-01..02 | Demo |
+| `lib/lab/security.ts` | Arah OUT/IN, duplikasi, IN tanpa OUT, urutan timestamp | SEC-01..08, REG-03..04 | Demo |
+
+**Definisi batas cakupan:** angka 200 adalah jumlah deklarasi test di repo. Tidak berarti 200 branch unik atau 200 fungsi produksi. Untuk menghitung branch coverage, gunakan hasil instrumentasi aktual per file, serta tampilkan fungsi yang tidak tersentuh test. Semua data bertanda `SIM-` adalah sintetis.
