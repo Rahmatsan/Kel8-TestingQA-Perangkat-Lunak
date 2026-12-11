@@ -1,0 +1,14 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {leaveDays,leaveSummary,requestLeave,decideLeave} from "../lib/lab/leave.ts";
+const item={id:"L-01",employee:"SIM-001",from:"2026-12-01",to:"2026-12-04",reason:"Dummy",status:"PENDING",createdAt:"2026-12-01T00:00:00Z"};
+test("LEAVE-B01: satu hari inklusif",()=>assert.equal(leaveDays("2026-12-12","2026-12-12"),1));
+test("LEAVE-B02: Februari non-kabisat bukan 29",()=>assert.throws(()=>leaveDays("2026-02-29","2026-03-01")));
+test("LEAVE-B03: 30 hari batas maksimum",()=>assert.equal(leaveDays("2026-01-01","2026-01-30"),30));
+test("LEAVE-B04: tepat 31 hari ditolak",()=>assert.throws(()=>leaveDays("2026-01-01","2026-01-31")));
+test("LEAVE-B05: rejected tidak mengunci tanggal",()=>assert.equal(requestLeave([{...item,status:"REJECTED"}],{...item,id:"L-02"}).length,2));
+test("LEAVE-B06: overlap satu hari ditolak",()=>assert.throws(()=>requestLeave([item],{...item,id:"L-02",from:"2026-12-04",to:"2026-12-05"})));
+test("LEAVE-B07: tanggal tidak overlap diterima",()=>assert.equal(requestLeave([item],{...item,id:"L-02",from:"2026-12-05",to:"2026-12-06"}).length,2));
+test("LEAVE-B08: pending mengurangi kuota pengajuan selanjutnya",()=>assert.equal(leaveSummary([item],"SIM-001").pending,4));
+test("LEAVE-B09: status APPROVED tidak bisa diajukan baru",()=>assert.throws(()=>requestLeave([],{...item,status:"APPROVED"})));
+test("LEAVE-B10: request di atas saldo awal ditolak",()=>assert.throws(()=>requestLeave([],{...item,to:"2026-12-13"})));
