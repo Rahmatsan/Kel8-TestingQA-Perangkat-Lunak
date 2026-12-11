@@ -13,6 +13,8 @@ export function recordSecurityEvent(rows:SecurityEvent[],event:SecurityEvent):Se
  if(errors.length)throw Error(errors.join(" "));
  if(rows.some(r=>r.id===event.id))throw Error("ID transaksi duplikat.");
  const latest=rows.filter(r=>r.person===event.person).slice().sort((a,b)=>b.at.localeCompare(a.at))[0];
+ if(!latest&&event.action==="IN")throw Error("Belum ada catatan keluar untuk peserta ini.");
+ if(latest&&Date.parse(event.at)<Date.parse(latest.at))throw Error("Waktu transaksi lebih lama dari catatan terakhir.");
  if(latest?.action===event.action)throw Error(event.action==="OUT"?"Karyawan dummy masih tercatat di luar.":"Karyawan dummy belum keluar.");
  return [...rows,event];
 }
