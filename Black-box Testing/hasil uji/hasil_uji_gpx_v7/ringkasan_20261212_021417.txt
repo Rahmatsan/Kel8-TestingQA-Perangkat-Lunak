@@ -1,0 +1,1 @@
+GPX V7 - client-side form validation inventory\nTarget: https://gudangpembangunan.up.railway.app\nTimestamp: 20261212_021417\nPages inspected: 25 / max 25\nForms/fields are inventoried; no form was submitted and no test values were entered.\nNetwork events: 859\nConsole errors: 2\nUncaught page errors: 0\n
