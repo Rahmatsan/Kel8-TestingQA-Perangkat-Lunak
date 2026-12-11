@@ -1,0 +1,11 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {INITIAL_BINS,validateBins,transferBin,createCount,inventorySummary} from "../lib/lab/inventory.ts";
+test("INV-B01: qty tepat total stok sumber diizinkan",()=>{const next=transferBin(INITIAL_BINS,"SIM-BIN-A1","SIM-BIN-A2",25);assert.equal(next[0].qty,0);assert.equal(next[1].qty,40);});
+test("INV-B02: bin tujuan tepat kapasitas diterima",()=>{const next=transferBin(INITIAL_BINS,"SIM-BIN-A1","SIM-BIN-A2",35);assert.equal(next[1].qty,50);});
+test("INV-B03: satu unit melebihi kapasitas ditolak",()=>assert.throws(()=>transferBin(INITIAL_BINS,"SIM-BIN-A1","SIM-BIN-A2",36)));
+test("INV-B04: count fisik nol valid",()=>assert.equal(createCount(INITIAL_BINS,"SIM-BIN-A1",0,"X","2026-12-12T00:00:00Z").delta,-25));
+test("INV-B05: count qty desimal invalid",()=>assert.throws(()=>createCount(INITIAL_BINS,"SIM-BIN-A1",0.5,"X","2026-12-12T00:00:00Z")));
+test("INV-B06: bin kapasitas nol ditolak",()=>assert.ok(validateBins([{...INITIAL_BINS[0],capacity:0}]).length));
+test("INV-B07: bin dengan qty lebih dari kapasitas invalid",()=>assert.ok(validateBins([{...INITIAL_BINS[0],qty:99}]).length));
+test("INV-B08: lokasi bin kosong dapat disertakan dalam rekap",()=>{const s=inventorySummary(INITIAL_BINS);assert.equal(s.empty,1);assert.equal(s.used,3);});
