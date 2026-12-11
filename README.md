@@ -76,5 +76,11 @@ Pengujian Dashboard dan modul internal belum dijalankan karena memerlukan akun u
 
 Folder **Hasil-Dokumentasi testing/** tetap dipertahankan agar laporan lima berkas inti dan matriks CSV yang sebelumnya dibuat tidak hilang.
 
+## Referensi ISO/IEC 25002:2024
+
+Kelompok 8 menambahkan catatan metodologis untuk **ISO/IEC 25002:2024 (SQuaRE: Quality model overview and usage)**, termasuk [ringkasan](ISO%20Standar%20IEEE%202026/01_Ringkasan_ISO_IEC_25002_2024.md), [matriks keterlacakan mutu GPX](ISO%20Standar%20IEEE%202026/02_Pemetaan_Kualitas_GPX.md), serta [checklist penerapan](ISO%20Standar%20IEEE%202026/03_Checklist_Penerapan_25002.md). Dokumen ini menjelaskan penggunaan kerangka model kualitas, **bukan** sertifikasi ISO, daftar lengkap karakteristik ISO/IEC 25010, atau klaim eksekusi tes yang belum dilakukan.
+
+PDF standar sumber tidak dipublikasikan di repository karena pembatasan lisensi distribusi.
+
 ## Aturan
 Laporan memisahkan rancangan, observasi, dan hasil tes nyata. Pengujian yang memodifikasi data hanya pada sandbox dengan izin. Jangan unggah surat izin bertanda tangan, akun pribadi, token, data karyawan, atau informasi bisnis internal ke repository Public.

@@ -22,3 +22,8 @@
 | 16 | Dokumentasi QA | Test Plan, Case, Report | Dirancang |
 
 **Dirancang** tidak berarti sudah dieksekusi. Semua hasil aktual belum diisi. Materi dosen bukan rubrik khusus yang menyatakan jumlah minimal screenshot atau test case.
+## Pemakaian ISO/IEC 25002:2024 sebagai referensi lintas materi
+
+Dokumen rujukan yang digunakan: **ISO/IEC 25002:2024**, *SQuaRE — Quality model overview and usage*. Standar ini membantu mengaitkan kebutuhan stakeholder → model kualitas → atribut yang akan diukur → teknik evaluasi → keputusan tindak lanjut. Konsepnya relevan untuk pertemuan 2 (proses QA), 7 (fungsional/nonfungsional), 8–9 (system testing dan UAT), 13–14 (kinerja/keamanan dalam scope yang aman), dan 16 (laporan/evidence).
+
+Ringkasan metodologis: [Referensi ISO/IEC 25002:2024](ISO%20Standar%20IEEE%202026/README.md). Contoh penerapan: [Matriks keterlacakan mutu GPX](ISO%20Standar%20IEEE%202026/02_Pemetaan_Kualitas_GPX.md). Ini **bukan** pengganti standar ISO/IEC 25010, serta tidak mengubah status test case yang belum dijalankan.
