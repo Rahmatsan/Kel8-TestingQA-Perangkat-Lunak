@@ -1,4 +1,2 @@
-import Link from 'next/link';
-export default function Home() {
- return <main><h1>GPX: Paket White-Box (Demo)</h1><p>Ilustrasi UI tanpa koneksi database GPX.</p><Link href="/login">Buka Login Demo</Link></main>;
-}
+import Link from "next/link";
+export default function Welcome(){return <main className="lab narrow"><div className="top"><p>GPX • DEMONSTRASI AKADEMIK</p><h1>White-Box Testing Lab</h1><small>Tanpa database atau kredensial nyata. Jelajahi fungsi dengan input simulasi.</small></div><section className="panel"><h2>Mulai uji</h2><p>Buka dashboard, atau jalankan skenario login dummy untuk mempelajari validasi dan role.</p><p><Link href="/dashboard">Dashboard</Link> · <Link href="/login">Login Dummy</Link> · <Link href="/training/quiz">Quiz Demo</Link></p></section></main>;}
