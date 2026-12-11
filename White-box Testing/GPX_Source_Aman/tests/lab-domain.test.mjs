@@ -14,7 +14,7 @@ test("LAB-08: semua jawaban salah FAIL",()=>{const r=gradeQuiz(sample,{"SQ-1":"A
 test("LAB-09: jawaban sebagian perlu dilengkapi",()=>assert.ok(validateSubmission("SIM-TESTER",sample,{"SQ-1":"B"}).some(x=>x.includes("Semua soal"))));
 test("LAB-10: peserta kosong ditolak",()=>assert.ok(validateSubmission(" ",sample,answers).length));
 test("LAB-11: assessment kosong tidak divide by zero",()=>assert.deepEqual(assessmentSummary([]),{total:0,passed:0,failed:0,average:0,passRate:0}));
-const attempts=[{id:"1",employee:"SIM-A",quizId:"SIM-Q1",quizTitle:"Quiz QA",score:100,correct:3,total:3,passed:true,at:"2026-12-02T00:00:00Z"},{id:"2",employee:"SIM-B",quizId:"SIM-Q2",quizTitle:"Quiz Other",score:0,correct:0,total:3,passed:false,at:"2026-12-03T00:00:00Z"}];
+const attempts=[{id:"1",employee:"SIM-AA",quizId:"SIM-Q1",quizTitle:"Quiz QA",score:100,correct:3,total:3,passed:true,at:"2026-12-02T00:00:00Z"},{id:"2",employee:"SIM-B",quizId:"SIM-Q2",quizTitle:"Quiz Other",score:0,correct:0,total:3,passed:false,at:"2026-12-03T00:00:00Z"}];
 test("LAB-12: assessment rata-rata 50 dan pass rate 50",()=>assert.deepEqual(assessmentSummary(attempts),{total:2,passed:1,failed:1,average:50,passRate:50}));
 test("LAB-13: filter assessment menurut quiz",()=>assert.deepEqual(filterAttempts(attempts,"","SIM-Q1").map(x=>x.id),["1"]));
 test("LAB-14: filter assessment ignore-case",()=>assert.deepEqual(filterAttempts(attempts,"sim-b","").map(x=>x.id),["2"]));
@@ -25,8 +25,8 @@ test("LAB-18: clock-out sebelum masuk ditolak",()=>{const r=recordClock([],"SIM-
 test("LAB-19: tanggal 30 Februari ditolak",()=>assert.throws(()=>recordClock([],"SIM-001","2026-02-30","IN","08:00")));
 test("LAB-20: durasi clock lengkap 90 menit",()=>assert.equal(workMinutes({employee:"SIM-1",date:"2026-12-12",inAt:"08:00",outAt:"09:30"}),90));
 test("LAB-21: durasi tanpa clock-out belum ada",()=>assert.equal(workMinutes({employee:"SIM-1",date:"2026-12-12",inAt:"08:00",outAt:null}),null));
-test("LAB-22: transaksi IN dan OUT menghasilkan saldo tepat",()=>{const a=addMovement([],"SIM-A","IN",10,"2026-12-12T00:00:00Z"),b=addMovement(a,"SIM-A","OUT",4,"2026-12-12T01:00:00Z");assert.equal(stockBalance(b,"SIM-A"),6);});
-test("LAB-23: stok tidak bisa minus",()=>assert.throws(()=>addMovement([],"SIM-A","OUT",1,"2026-12-12T00:00:00Z")));
-test("LAB-24: qty nol atau pecahan ditolak",()=>{assert.throws(()=>addMovement([],"SIM-A","IN",0,"x"));assert.throws(()=>addMovement([],"SIM-A","IN",1.2,"x"));});
+test("LAB-22: transaksi IN dan OUT menghasilkan saldo tepat",()=>{const a=addMovement([],"SIM-AA","IN",10,"2026-12-12T00:00:00Z"),b=addMovement(a,"SIM-AA","OUT",4,"2026-12-12T01:00:00Z");assert.equal(stockBalance(b,"SIM-AA"),6);});
+test("LAB-23: stok tidak bisa minus",()=>assert.throws(()=>addMovement([],"SIM-AA","OUT",1,"2026-12-12T00:00:00Z")));
+test("LAB-24: qty nol atau pecahan ditolak",()=>{assert.throws(()=>addMovement([],"SIM-AA","IN",0,"x"));assert.throws(()=>addMovement([],"SIM-AA","IN",1.2,"x"));});
 test("LAB-25: SKU harus dummy SIM-",()=>assert.throws(()=>addMovement([],"SKU-REAL","IN",1,"x")));
 test("LAB-26: role access hanya simulasi",()=>{assert.equal(authorizeDemo("admin","training"),true);assert.equal(authorizeDemo("viewer","training"),false);assert.equal(authorizeDemo("viewer","dashboard"),true);});

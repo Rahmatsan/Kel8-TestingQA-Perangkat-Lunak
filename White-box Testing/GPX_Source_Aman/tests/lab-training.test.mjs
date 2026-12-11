@@ -1,0 +1,17 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {EXAMPLE_QUIZZES,validateQuiz,gradeQuiz,validateSubmission,filterAttempts,assessmentSummary} from "../lib/lab/domain.ts";
+const quiz=EXAMPLE_QUIZZES[1];
+const right={"SQ-4":"D","SQ-5":"A"};
+test("TRAIN-01: contoh quiz disediakan tanpa data karyawan",()=>{assert.equal(EXAMPLE_QUIZZES.length,2);assert.ok(EXAMPLE_QUIZZES.every(q=>q.id.startsWith("SIM-")));});
+test("TRAIN-02: nilai batas passing_score tepat lulus",()=>{const q={...quiz,passScore:50};const r=gradeQuiz(q,{"SQ-4":"D","SQ-5":"B"});assert.equal(r.score,50);assert.equal(r.passed,true);});
+test("TRAIN-03: satu poin di bawah ambang tidak lulus",()=>{const q={...quiz,passScore:51};const r=gradeQuiz(q,{"SQ-4":"D","SQ-5":"B"});assert.equal(r.score,50);assert.equal(r.passed,false);});
+test("TRAIN-04: jawaban benar semua mendapat 100",()=>{assert.equal(gradeQuiz(quiz,right).score,100);});
+test("TRAIN-05: tidak menjawab semua tetap dihitung 0 tetapi submission gagal",()=>{assert.equal(gradeQuiz(quiz,{}).answered,0);assert.ok(validateSubmission("SIM-001",quiz,{}).length);});
+test("TRAIN-06: peserta dummy terlalu panjang ditolak",()=>{assert.ok(validateSubmission("X".repeat(41),quiz,right).some(x=>x.includes("maksimal")));});
+test("TRAIN-07: pertanyaan kosong ditolak",()=>{const q={...quiz,questions:[{...quiz.questions[0],text:"  "}]};assert.ok(validateQuiz(q).length);});
+test("TRAIN-08: kunci jawaban di luar A-D ditolak",()=>{const q={...quiz,questions:[{...quiz.questions[0],correct:"E"}]};assert.ok(validateQuiz(q).length);});
+test("TRAIN-09: rekap dibulatkan untuk satu soal dari tiga",()=>{const q={...EXAMPLE_QUIZZES[0],passScore:33};const r=gradeQuiz(q,{"SQ-1":"B","SQ-2":"B","SQ-3":"D"});assert.equal(r.score,33);assert.equal(r.passed,true);});
+test("TRAIN-10: filter kosong tidak menghilangkan hasil",()=>{const rows=[{id:"x",quizId:"SIM-Q2",employee:"SIM-001",quizTitle:"Sample",score:50,correct:1,total:2,passed:false,at:"2026-12-12T10:00:00Z"}];assert.deepEqual(filterAttempts(rows,"",""),rows);});
+test("TRAIN-11: urutan hasil terbaru lebih dahulu",()=>{const row={id:"x",quizId:"SIM-Q1",employee:"SIM-A",quizTitle:"A",score:100,correct:1,total:1,passed:true,at:"2026-12-01T00:00:00Z"};const older={...row,id:"y",at:"2026-11-01T00:00:00Z"};assert.deepEqual(filterAttempts([older,row],"","").map(x=>x.id),["x","y"]);});
+test("TRAIN-12: rekap dari dua nilai tidak mengklaim data produksi",()=>{const rows=[{score:30,passed:false},{score:90,passed:true}];assert.deepEqual(assessmentSummary(rows),{total:2,passed:1,failed:1,average:60,passRate:50});});
