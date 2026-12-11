@@ -32,3 +32,30 @@ Jalankan `npm test` pada Node.js 22+ lalu simpan hasil run dengan waktu, OS, ver
 Selain contoh `packerMonthlyWindow`, sekarang tersedia [fungsi recordClock dan gradeQuiz](../lib/lab/domain.ts), [fungsi state Security Control](../lib/lab/security.ts), serta [state transition Ticket](../lib/lab/ticket.ts). Lihat [matriks traceability dan CFG](MATRIKS_WHITE_BOX_KODE_DAN_TEST.md) untuk test ID dan batas klaim. Test tambahan memakai data sintetis dan tidak berhubungan dengan akun/DB produksi.
 
 Jumlah kasus dalam source menjadi **70** (15 cuplikan asli + 55 fungsi demonstrasi). Jumlah PASS dan coverage baru boleh dicatat setelah `npm test` dan `npm run test:coverage` betul-betul dieksekusi.
+
+## CFG tambahan: transferBin pada lab (bukan kode produksi)
+
+Diagram merangkum cabang besar dari [`lib/lab/inventory.ts`](../lib/lab/inventory.ts). Kondisi validasi `validateBins` memuat keputusan internal tersendiri yang **belum dirinci di sini**, sehingga diagram ini tidak dapat dipakai mengklaim branch coverage 100% atau angka kompleksitas total fungsi lengkap.
+
+```mermaid
+flowchart TD
+ A[Input bins, asal, tujuan, qty] --> B{Bin awal valid?}
+ B -- Tidak --> X[Throw Error]
+ B -- Ya --> C{Asal = tujuan?}
+ C -- Ya --> X
+ C -- Tidak --> D{Qty bilangan bulat positif?}
+ D -- Tidak --> X
+ D -- Ya --> E{Sumber dan tujuan ada?}
+ E -- Tidak --> X
+ E -- Ya --> F{SKU sama?}
+ F -- Tidak --> X
+ F -- Ya --> G{Stok sumber cukup?}
+ G -- Tidak --> X
+ G -- Ya --> H{Kapasitas tujuan cukup?}
+ H -- Tidak --> X
+ H -- Ya --> R[Return saldo bin yang baru]
+```
+
+Jalur uji yang memisahkan cabang itu didokumentasikan oleh **INV-03..10** dan **INV-B01..03**. Kesalahan input harus diuji secara terisolasi. Contoh: untuk menguji *kapasitas tujuan penuh*, stok sumber harus cukup terlebih dahulu. Inilah alasan koreksi fixture pada INV-B02/B03.
+
+Metodologi laporan: lampirkan kode yang dianalisis, diagram node/edge, jalur independen dengan expected result, log test, versi commit, dan hasil actual. Untuk fungsi yang disalin dari GPX asli, gunakan kategori berbeda dari fungsi lab demonstrasi.
