@@ -20,7 +20,7 @@ export const getMovements=()=>read<Movement[]>("movements",[]);
 export const setMovements=(rows:Movement[])=>write("movements",rows);
 export const getRole=()=>read<string>("role","viewer");
 export const setRole=(role:string)=>write("role",role);
-export function resetDemo():void{for(const key of ["quizzes","attempts","attendance","movements","security","tickets","leave","candidates","orders","bins","counts","transfers","inspection","role"])localStorage.removeItem(PREFIX+key);}
+export function resetDemo():void{for(const key of ["quizzes","attempts","attendance","movements","security","tickets","leave","candidates","orders","bins","counts","transfers","inspection","overtimeRequests","role"])localStorage.removeItem(PREFIX+key);}
 
 import type {SecurityEvent} from "./security";
 export const getSecurityEvents=()=>read<SecurityEvent[]>("security",[]);
@@ -52,3 +52,7 @@ export const setTransfers=(rows:BinTransfer[])=>write("transfers",rows);
 import type {Inspection} from "./inspection";
 export const getInspections=()=>read<Inspection[]>("inspection",[]);
 export const setInspections=(rows:Inspection[])=>write("inspection",rows);
+
+import type {OvertimeRequest} from "./overtime-approval";
+export const getOvertimeRequests=()=>read<OvertimeRequest[]>("overtimeRequests",[]);
+export const setOvertimeRequests=(rows:OvertimeRequest[])=>write("overtimeRequests",rows);
