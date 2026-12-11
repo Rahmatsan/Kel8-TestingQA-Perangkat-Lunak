@@ -1,0 +1,14 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {SEED_ORDERS,createOrder,advanceOrder,dispatchMinutes,orderSummary,filterOrders} from "../lib/lab/orders.ts";
+const x={id:"SIM-ORD-999",channel:"GOJEK",items:2,status:"CREATED",createdAt:"2026-12-12T01:00:00Z",packedAt:null,dispatchedAt:null};
+test("ORDER-B01: ID tanpa SIM-ORD ditolak",()=>assert.throws(()=>createOrder([],{...x,id:"REAL-999"})));
+test("ORDER-B02: items nol ditolak",()=>assert.throws(()=>createOrder([],{...x,items:0})));
+test("ORDER-B03: items 999 batas valid",()=>assert.equal(createOrder([],{...x,items:999}).length,1));
+test("ORDER-B04: items 1000 invalid",()=>assert.throws(()=>createOrder([],{...x,items:1000})));
+test("ORDER-B05: status awal PACKED ditolak",()=>assert.throws(()=>createOrder([],{...x,status:"PACKED"})));
+test("ORDER-B06: waktu dibuat tidak valid ditolak",()=>assert.throws(()=>createOrder([],{...x,createdAt:"invalid"})));
+test("ORDER-B07: dua kali transisi sampai dispatch",()=>{const a=advanceOrder([x],x.id,"2026-12-12T01:25:00Z");const b=advanceOrder(a,x.id,"2026-12-12T02:00:00Z");assert.equal(dispatchMinutes(b[0]),60);});
+test("ORDER-B08: dispatch tepat ambang SLA lolos",()=>assert.equal(orderSummary(SEED_ORDERS,90).onTime,1));
+test("ORDER-B09: dispatch di bawah ambang terlambat",()=>assert.equal(orderSummary(SEED_ORDERS,89).onTime,0));
+test("ORDER-B10: filter status PACKED",()=>assert.deepEqual(filterOrders(SEED_ORDERS,"","","PACKED").map(x=>x.id),["SIM-ORD-002"]));
