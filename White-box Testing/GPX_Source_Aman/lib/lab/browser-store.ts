@@ -48,3 +48,7 @@ export const getCounts=()=>read<CountResult[]>("counts",[]);
 export const setCounts=(rows:CountResult[])=>write("counts",rows);
 export const getTransfers=()=>read<BinTransfer[]>("transfers",[]);
 export const setTransfers=(rows:BinTransfer[])=>write("transfers",rows);
+
+import type {Inspection} from "./inspection";
+export const getInspections=()=>read<Inspection[]>("inspection",[]);
+export const setInspections=(rows:Inspection[])=>write("inspection",rows);
