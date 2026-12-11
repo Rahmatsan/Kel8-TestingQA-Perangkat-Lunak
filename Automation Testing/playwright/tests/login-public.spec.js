@@ -1,12 +1,16 @@
-// Dokumentasi pengujian GPX Kelompok 8. Belum merupakan hasil eksekusi QA.
+// Smoke test publik GPX untuk dokumentasi Kelompok 8.
+// Ini adalah source test, BUKAN hasil PASS/FAIL; hanya dua akses baca halaman publik.
 const { test, expect } = require('@playwright/test');
 
-// Pengujian observasional pada halaman publik; tidak login atau memodifikasi data.
-test('Halaman login GPX menampilkan input username dan password', async ({ page }) => {
-  await page.goto('/login');
+test('Halaman Login GPX memuat form autentikasi', async ({ page }) => {
+  await page.goto('/login', { waitUntil: 'domcontentloaded' });
   await expect(page.getByText('Gudang Pembangunan Excellence')).toBeVisible();
   await expect(page.locator('input[type="password"]')).toBeVisible();
-  await expect(page.locator('input')).toHaveCount(2);
+  await expect(page.locator('input[type="text"], input[type="email"], input:not([type])').first()).toBeVisible();
 });
-// Status test tetap NOT RUN sampai skrip dijalankan dan hasilnya dicatat.
-// Jika struktur form aplikasi berubah, perbarui selector setelah observasi manual.
+
+test('Dashboard tanpa sesi hanya menampilkan gerbang login', async ({ page }) => {
+  // Context baru tiap test: tidak pernah mengirim kredensial atau melakukan mutasi.
+  await page.goto('/dashboard', { waitUntil: 'domcontentloaded' });
+  await expect(page.locator('input[type="password"]')).toBeVisible();
+});

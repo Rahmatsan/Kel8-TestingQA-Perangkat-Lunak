@@ -10,3 +10,7 @@ Isi folder:
 - `k6/`: pedoman pengukuran performa, **bukan** skrip load test produksi.
 
 Jangan menjalankan crawler, brute force login, pengetesan agresif, load testing, atau penulisan data di aplikasi produksi tanpa izin tertulis eksplisit.
+
+## Reproduksi smoke test publik (12 Desember 2026)
+
+Baca [panduan menjalankan Playwright](playwright/README.md) untuk instalasi, perintah, dan pencatatan hasil. Saat ini ada dua skenario publik dalam `playwright/tests/login-public.spec.js`. **Belum dinyatakan PASS** sampai anggota kelompok benar-benar menjalankan serta merekam lognya.
