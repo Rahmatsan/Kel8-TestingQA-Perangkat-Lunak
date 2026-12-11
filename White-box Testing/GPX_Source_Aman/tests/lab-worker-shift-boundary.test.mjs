@@ -1,0 +1,14 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {workerShiftSummary} from "../lib/lab/daily-worker.ts";
+const item={code:"SIM-DW01",date:"2026-12-12",start:"08:00",end:"20:00",restMinutes:120};
+test("SHIFT-B01: input 12 jam termasuk 2 jam istirahat menjadi 10 jam kerja",()=>assert.equal(workerShiftSummary(item).net,600));
+test("SHIFT-B02: input 13 jam menghasilkan 60 menit ekstra",()=>assert.equal(workerShiftSummary({...item,end:"21:00"}).overtime,60));
+test("SHIFT-B03: shift lintas tengah malam dihitung benar",()=>assert.equal(workerShiftSummary({...item,start:"20:00",end:"08:00"}).elapsed,720));
+test("SHIFT-B04: start sama end ditolak",()=>assert.throws(()=>workerShiftSummary({...item,end:"08:00"})));
+test("SHIFT-B05: rest sama elapsed ditolak",()=>assert.throws(()=>workerShiftSummary({...item,restMinutes:720})));
+test("SHIFT-B06: rest negatif ditolak",()=>assert.throws(()=>workerShiftSummary({...item,restMinutes:-1})));
+test("SHIFT-B07: rest pecahan ditolak",()=>assert.throws(()=>workerShiftSummary({...item,restMinutes:30.5})));
+test("SHIFT-B08: waktu 24:00 tidak valid",()=>assert.throws(()=>workerShiftSummary({...item,end:"24:00"})));
+test("SHIFT-B09: kode tanpa prefix dummy ditolak",()=>assert.throws(()=>workerShiftSummary({...item,code:"1234"})));
+test("SHIFT-B10: waktu kerja sembilan jam tanpa istirahat tidak lembur",()=>assert.equal(workerShiftSummary({...item,end:"17:00",restMinutes:0}).overtime,0));
