@@ -5,7 +5,9 @@
   "scripts": {
     "test": "node --experimental-strip-types --test tests/*.test.mjs",
     "dev": "next dev",
-    "build": "next build"
+    "build": "next build",
+    "test:coverage": "node --experimental-strip-types --experimental-test-coverage --test tests/*.test.mjs",
+    "typecheck": "tsc --noEmit"
   },
   "dependencies": {
     "next": "16.2.5",
