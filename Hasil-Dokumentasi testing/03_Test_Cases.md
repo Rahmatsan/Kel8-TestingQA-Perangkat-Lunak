@@ -1,6 +1,6 @@
 # 03. Rancangan Test Case GPX E2E
 
-Matriks induk ada pada [03_Test_Cases.csv](03_Test_Cases.csv). CSV dapat dibuka lewat Excel atau Google Sheets; isi kolom `Actual Result`, `Status`, dan `Evidence` setelah pelaksanaan.
+Matriks induk ada pada [03_Test_Cases.csv](lampiran/03_Test_Cases.csv). CSV dapat dibuka lewat Excel atau Google Sheets; isi kolom `Actual Result`, `Status`, dan `Evidence` setelah pelaksanaan.
 
 **105 kasus = 21 area kandidat × 5 skenario.** Pengelompokan ini adalah *test inventory* awal, bukan klaim bahwa seluruh menu pasti ada atau sudah diperiksa. Beberapa tes yang memerlukan form ditandai N/A jika modul benar-benar hanya read-only. Semua status default **NOT RUN**.
 
