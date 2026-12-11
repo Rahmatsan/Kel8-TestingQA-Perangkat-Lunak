@@ -1,0 +1,10 @@
+Catatan verifikasi paket White-Box (bukan hasil test GPX produksi)
+Node: v22.16.0
+Perintah: npm test
+Dijalankan pada paket ZIP sebelum publikasi
+Total: 15
+PASS: 15
+FAIL: 0
+
+Hasil hanya mencakup unit test fungsi terpilih menggunakan data dummy.
+Perintah ini perlu dijalankan ulang sesudah clone repository agar reviewer memiliki bukti sendiri.

@@ -1,0 +1,4 @@
+*{box-sizing:border-box}body{margin:0;background:#f5f7fb;color:#172033;font:16px/1.5 Arial,sans-serif}
+main{max-width:640px;margin:5rem auto;padding:2rem;border-radius:16px;background:#fff;box-shadow:0 6px 24px #17203310}
+label{display:block;margin:1rem 0}input{display:block;width:100%;padding:.7rem;border:1px solid #c6cdd6;border-radius:8px}
+button{padding:.75rem 1.5rem;background:#172033;border:0;color:white;border-radius:8px;cursor:pointer}
