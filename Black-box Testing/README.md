@@ -1,6 +1,6 @@
 # Black Box Testing GPX | Challenge Konsultasi Dosen
 
-**Status:** desain kasus uji tambahan, belum dieksekusi. **Tanggal penyusunan:** 11 Desember 2026.
+**Status:** desain kasus uji tambahan, belum dieksekusi. **Tanggal penyusunan:** 12 Desember 2026.
 
 ## Ruang lingkup
 Fokus awal adalah autentikasi dan kontrol akses GPX, dari halaman login hingga logout. Black Box memeriksa input, tindakan, output, dan state yang terlihat oleh pengguna tanpa mengasumsikan implementasi internal.
