@@ -16,10 +16,10 @@ Empat fokus tambahan yang diminta: **Black Box, Dokumentasi, Timeline, White Box
 ## Nama Anggota kelompok 8
 | No | Nama | NIM |
 |----|------|-----|
-| 1  | Rahmat Santoso | 231011403618 |
-| 2  | Nabil Gilang Ramadhan | 231011401437 |
-| 3  | Rizky Ramadhan | 231011402181 |
-| 4  | Riyad Firdaus |  |
+| 1  |Nabil Gilang Ramadhan  |231011401437|
+| 2  |Rahmat Santoso  | 231011403618 |
+| 3  |Riyad Firdaus |231011400081 |
+| 4  | Rizky Ramadhan  |  231011402181   |
 
 | Challenge | Dokumen progres baru | Status |
 |---|---|---|
