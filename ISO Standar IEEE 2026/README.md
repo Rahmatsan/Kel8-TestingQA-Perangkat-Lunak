@@ -1,7 +1,6 @@
 # Referensi ISO / IEC / IEEE untuk QA GPX
 
-**Kelompok 8 - Testing dan QA Perangkat Lunak**  
-**Pembaruan referensi:** 12 Desember 2026  
+**Kelompok 8 - Testing dan QA Perangkat Lunak** 
 **Standar yang dipelajari:** ISO/IEC 25002:2024 (edisi pertama, Maret 2024)
 
 > Nama folder `ISO Standar IEEE 2026` merupakan nama arsip kuliah, **bukan** identitas atau tahun terbit suatu standar. Dokumen ini menggunakan edisi **2024**, bukan “ISO 2026”.
