@@ -18,7 +18,7 @@ Empat fokus tambahan yang diminta: **Black Box, Dokumentasi, Timeline, White Box
 |----|------|-----|
 | 1  | Rahmat Santoso | 231011403618 |
 | 2  | Nabil Gilang Ramadhan | 231011401437 |
-| 3  | Rizky Ramadhan |  |
+| 3  | Rizky Ramadhan | 231011402181 |
 | 4  | Riyad Firdaus |  |
 
 | Challenge | Dokumen progres baru | Status |
