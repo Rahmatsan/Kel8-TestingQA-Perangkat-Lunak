@@ -13,6 +13,14 @@ Repository ini menyimpan perencanaan dan dokumentasi pengujian aplikasi web **GP
 
 Empat fokus tambahan yang diminta: **Black Box, Dokumentasi, Timeline, White Box**. Dokumen desain sudah disiapkan; **belum ada klaim eksekusi pengujian internal**.
 
+## Nama Anggota kelompok 8
+| No | Nama | NIM |
+|----|------|-----|
+| 1  | Rahmat Santoso | 231011403618 |
+| 2  | Nabil Gilang Ramadhan | 231011401437 |
+| 3  | Rizky Ramadhan |  |
+| 4  | Riyad Firdaus |  |
+
 | Challenge | Dokumen progres baru | Status |
 |---|---|---|
 | Black Box | [Matriks 12 skenario fokus login/role/logout](Black-box%20Testing/README.md) | Design ready, NOT RUN |
